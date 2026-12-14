@@ -2,9 +2,10 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>社會情緒學習融入教學｜東北師大本科師範生培訓 2026.12.15</title>
 <style>
+
 :root{--ink:#2f3640;--mut:#6b7280;--bg:#faf8f4;--card:#fff;--line:#e5e0d6;--acc:#3d6fb6;--warm:#f6e59a}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
@@ -55,224 +56,61 @@ textarea{min-height:64px}
 .ox .q{flex:1 1 260px}
 footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:.85rem}
 @media print{.tabs,.dl,.note,header .btn,.noprint{display:none!important}#pSlides{display:none}#pTools{display:block!important}details.tool{break-inside:avoid}details.tool:not([open]){display:none}}
+
+html,body{height:100%}
+body{background:#1f2328;overflow:hidden}
+#stage{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#slide{position:relative;aspect-ratio:4/3;width:min(100vw,calc((100vh - 56px) * 4 / 3));max-height:calc(100vh - 56px);background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.4)}
+#slide img{width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#slide a.hot{position:absolute;border-radius:4px;outline:2px solid rgba(61,111,182,0);transition:outline-color .2s}
+#slide a.hot:hover,#slide.showlinks a.hot{outline-color:rgba(61,111,182,.7);background:rgba(61,111,182,.08)}
+#nav{position:fixed;left:0;right:0;bottom:0;height:56px;background:#111418;color:#e8e8e8;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:15px}
+#nav button,#nav a{background:#2b3138;color:#eee;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+#nav button:hover,#nav a:hover{background:#3a424b}
+#nav .sp{flex:1}
+#num{min-width:84px;text-align:center}
+#prog{position:fixed;left:0;bottom:56px;height:3px;background:#f6c344;transition:width .2s}
+#act{position:fixed;right:14px;bottom:70px;background:#f6c344;color:#222;border:0;border-radius:24px;padding:10px 16px;font:inherit;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none}
+.ov.open{display:block}
+.ovh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;z-index:2}
+.ovh h2{margin:0;font-size:1.1rem;flex:1}
+.ovb{max-width:980px;margin:0 auto;padding:16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thumbs button{border:2px solid transparent;border-radius:6px;padding:0;background:#fff;cursor:pointer;font:inherit;font-size:.78rem;color:var(--mut)}
+.thumbs button.cur{border-color:var(--acc)}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.chh{grid-column:1/-1;margin:14px 0 2px;font-weight:700;color:var(--ink)}
+@media (max-width:600px){#nav{font-size:13px;gap:4px;padding:0 6px}#nav button,#nav a{padding:7px 8px}.wide{display:none}}
+@media print{body{overflow:visible;background:#fff}#stage,#nav,#prog,#act,#ovToc{display:none!important}#ovTools{display:block!important;position:static}}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>社會情緒學習融入教學</h1>
-<p class="sub">東北師大本科師範生培訓｜2026.12.15｜國立臺灣師範大學教育心理與輔導學系　張雨霖 副教授</p>
-<div class="dl">
-  <a class="btn" href="SEL_20261215_NENU.pdf" download>⬇ 下載簡報 PDF（約 16 MB）</a>
-  <span class="sub">建議在臺灣期間先下載到手機或電腦保存。</span>
+<div id="stage"><div id="slide"><img id="img" alt=""></div></div>
+<div id="prog"></div>
+<button id="act" hidden></button>
+<div id="nav">
+  <button id="prev" aria-label="上一頁">◀</button><span id="num"></span><button id="next" aria-label="下一頁">▶</button>
+  <span class="sp"></span>
+  <button id="bToc">☰ 目錄</button>
+  <button id="bTools">✎ 自己練習</button>
+  <a id="bPdf" href="SEL_20261215_NENU.pdf" download>⬇ PDF<span class="wide">（16 MB）</span></a>
+  <button id="bFs" class="wide">⛶ 全螢幕</button>
 </div>
-<p class="note">這個網頁不需要登入，也不用連 Google。「簡報」分頁是今天全部 167 頁；「自己練習」分頁是今天的互動活動改成可以一個人做的版本，寫的內容只存在你自己的瀏覽器裡（不會上傳）。簡報裡的 QR code 是研習當天的線上活動，回去以後請改用「自己練習」。</p>
-</div></header>
 
-<div class="tabs"><button class="on" data-p="pSlides">簡報</button><button data-p="pTools">自己練習</button></div>
-<main>
-<section class="panel" id="pSlides">
-<nav class="toc"><a href="#c1">開場</a>
-<a href="#c5">什麼是 SEL</a>
-<a href="#c28">為何要推動 SEL</a>
-<a href="#c44">SEL 所學何事</a>
-<a href="#c46">自我覺察</a>
-<a href="#c75">自我管理</a>
-<a href="#c125">社會覺察</a>
-<a href="#c137">人際關係</a>
-<a href="#c149">負責任的決定</a>
-<a href="#c159">總結：Takeaway</a>
-<a href="#c160">補充：PERMA</a>
-<a href="#c165">補充：情緒調節方法</a></nav>
-<h2 class="ch" id="c1">開場</h2>
-<figure id="p1"><img loading="lazy" src="s/p-001.jpg" alt="社會情緒學習融入教學 ／ 國立臺灣師範大學 教育心理與輔導學系 ／ 張雨霖 副教授 2026.12.15 ／ 東北師大本科師範生培訓" width="1280" height="960"><figcaption>P1</figcaption></figure>
-<figure id="p2"><img loading="lazy" src="s/p-002.jpg" alt="張雨霖個人簡介 ／ 學歷： 臺師大心輔系教育心理學組 博士 臺師大創造力發展在職碩士專班 臺師大心輔系 學士 ／ 現職： 台師大心輔系副教授 中華創造學會理事長 國教院社會情緒學習研究室種子教師培訓子計畫協同主持人 ／ 學術專長： 教育心理學 創造力心理學（創造力發展與評量） 幽默心理學 綜合活動教學與評量 ／ 經歷： 臺北市龍門國中輔導教師兼任資料組長 臺北市內湖國中輔導教師兼任輔導組長 新竹縣中正國中代理教師" width="1280" height="960"><figcaption>P2</figcaption></figure>
-<figure id="p3"><img loading="lazy" src="s/p-003.jpg" alt="今日簡報 ／ 研習後的互動網頁版（可下載 PDF），回去也能繼續用 https://gtyulin.github.io/nenu1215-sel/" width="1280" height="960"><figcaption>P3</figcaption></figure>
-<figure id="p4"><img loading="lazy" src="s/p-004.jpg" alt="今日學員入口 ／ 用手機掃 QR code，今天所有互動活動都在這一頁 掃一次就好，頁面不用關，往下捲就看得到新活動 gtyulin-htmlvault.web.app/hub/?r=NENU1215" width="1280" height="960"><figcaption>P4</figcaption></figure>
-<h2 class="ch" id="c5">什麼是 SEL</h2>
-<figure id="p5"><img loading="lazy" src="s/p-005.jpg" alt="什麼是SEL社會情緒學習 ／ Social and Emotional Learning" width="1280" height="960"><figcaption>P5</figcaption></figure>
-<figure id="p6"><img loading="lazy" src="s/p-006.jpg" alt="什麼是SEL社會情緒學習 ／ Sleeping Eating Laughing ／ Social and Emotional Learning" width="1280" height="960"><figcaption>P6</figcaption></figure>
-<figure id="p7"><img loading="lazy" src="s/p-007.jpg" alt="第 7 頁" width="1280" height="960"><figcaption>P7</figcaption></figure>
-<figure id="p8"><img loading="lazy" src="s/p-008.jpg" alt="第 8 頁" width="1280" height="960"><figcaption>P8</figcaption></figure>
-<figure id="p9"><img loading="lazy" src="s/p-009.jpg" alt="第 9 頁" width="1280" height="960"><figcaption>P9</figcaption></figure>
-<figure id="p10"><img loading="lazy" src="s/p-010.jpg" alt="什麼是SEL社會情緒學習 ／ Social and Emotional Learning" width="1280" height="960"><figcaption>P10</figcaption></figure>
-<figure id="p11"><img loading="lazy" src="s/p-011.jpg" alt="社會情緒學習" width="1280" height="960"><figcaption>P11</figcaption></figure>
-<figure id="p12"><img loading="lazy" src="s/p-012.jpg" alt="社會情緒教育的起源" width="1280" height="960"><figcaption>P12</figcaption></figure>
-<figure id="p13"><img loading="lazy" src="s/p-013.jpg" alt="社會情緒教育的起源 ／ 高爾曼博士於𝟏𝟗𝟗𝟓年出版「𝐄𝐐：決定一生幸福與成就的永恆力量」（𝐄𝐦𝐨𝐭𝐢𝐨𝐧𝐚𝐥 𝐈𝐧𝐭𝐞𝐥𝐥𝐢𝐠𝐞𝐧𝐜𝐞: 𝐖𝐡𝐲 𝐈𝐭 𝐂𝐚𝐧 𝐌𝐚𝐭𝐭𝐞𝐫 𝐌𝐨𝐫𝐞 𝐓𝐡𝐚𝐧 𝐈𝐐）一書後掀起了一股研究𝐄𝐐的風潮，漸漸地𝐄𝐐變為除了𝐈𝐐以外大家所重視的能力之一。 https://www.facebook.com/share/p/17CD2TXANP/" width="1280" height="960"><figcaption>P13</figcaption></figure>
-<figure id="p14"><img loading="lazy" src="s/p-014.jpg" alt="CASEL (Collaborative for Academic, Social, and Emotional Learning) ／ 社會情緒教育的起源 ／ 𝐂𝐀𝐒𝐄𝐋（學業、社會與情緒學習協會）旨在推廣社會與情緒學習，進而促進學生的學習福祉。在𝐂𝐀𝐒𝐄𝐋的創始之初，他們針對當時美國青少年普遍的困擾（例如：濫用藥物、暴力、心理健康……等）進行分析與研究，嘗試在眾多有效的預防方案中尋找有效的元素。他們發現所有有效的預防方案中包含了兩個要素。 以情緒為基礎，促進社會與情緒技能的直接性教學 支持學生社會與情緒發展的正向環境因子 ─ 安全且有支持感的學習環境。 https://www.facebo" width="1280" height="960"><figcaption>P14</figcaption></figure>
-<figure id="p15"><img loading="lazy" src="s/p-015.jpg" alt="社會情緒教育的起源" width="1280" height="960"><figcaption>P15</figcaption></figure>
-<figure id="p16"><img loading="lazy" src="s/p-016.jpg" alt="1994 CASEL (Collaborative for Academic, Social, and Emotional Learning) 1997 Promoting social and emotional learning guidelines for educators (Elias, 1997) 2003 UNESCO推動全球SEL的十大實施原則 2007,歐洲成立ENSEC（European Network for. Social and Emotional Competence) 2016 OECD 向全球推廣SEL的重要性 2013, 2015, 2021 SEL prog" width="1280" height="960"><figcaption>P16</figcaption></figure>
-<figure id="p17"><img loading="lazy" src="s/p-017.jpg" alt="第 17 頁" width="1280" height="960"><figcaption>P17</figcaption></figure>
-<figure id="p18"><img loading="lazy" src="s/p-018.jpg" alt="社會情緒學習 （social and emotional learning, SEL） ／ 資料出處：整理自CASEL. What Is the CASEL Framework? https://casel.org/fundamentals-of-sel/what-is-the-casel-framework" width="1280" height="960"><figcaption>P18</figcaption></figure>
-<figure id="p19"><img loading="lazy" src="s/p-019.jpg" alt="UNESCO MGIEP 的社會情緒學習 ／ EMC²：同理、正念、慈悲、批判探究 ／ 來源：UNESCO MGIEP，LIBRE / EMC² 架構｜中文摘要" width="1280" height="960"><figcaption>P19</figcaption></figure>
-<figure id="p20"><img loading="lazy" src="s/p-020.jpg" alt="SEE Learning｜個人與社會領域 ／ 社會、情緒與倫理學習｜Emory University ／ 來源：Emory University（2019），The SEE Learning Companion，pp. 26–27｜中文摘要" width="1280" height="960"><figcaption>P20</figcaption></figure>
-<figure id="p21"><img loading="lazy" src="s/p-021.jpg" alt="SEE Learning｜系統領域 ／ 社會、情緒與倫理學習｜Emory University ／ 來源：Emory University（2019），The SEE Learning Companion，p. 27｜中文摘要" width="1280" height="960"><figcaption>P21</figcaption></figure>
-<figure id="p22"><img loading="lazy" src="s/p-022.jpg" alt="OECD 社會與情緒技能 ／ Social and Emotional Skills｜五大面向、十五項技能 ／ 另列補充指標：自我效能、成就動機。 ／ 來源：OECD（2024），Figure 1；OECD（2019），技能定義｜中文摘要" width="1280" height="960"><figcaption>P22</figcaption></figure>
-<figure id="p23"><img loading="lazy" src="s/p-023.jpg" alt="社會情緒學習主要核心概念與內涵（臺師大 SEED 中心版） ／ 整理自李佳宸、陳學志、吳怡萱、張雨霖、蔡孟寧與陳姵臻（2025，頁 77–80）。" width="1280" height="960"><figcaption>P23</figcaption></figure>
-<figure id="p24"><img loading="lazy" src="s/p-024.jpg" alt="社會情緒學習" width="1280" height="960"><figcaption>P24</figcaption></figure>
-<figure id="p25"><img loading="lazy" src="s/p-025.jpg" alt="社會情緒學習 （social and emotional learning, SEL） ／ https://schoolguide.casel.org/what-is-sel/what-is-sel/" width="1280" height="960"><figcaption>P25</figcaption></figure>
-<figure id="p26"><img loading="lazy" src="s/p-026.jpg" alt="利社會教室模型（The Prosocial Classroom Model） ／ 修改自 Jennings, P. A., &amp; Greenberg, M. T. (2009). The prosocial classroom: Teacher social and emotional competence in relation to student and classroom outcomes. Review of Educational Research, 79(1), 491–525. https://doi.org/10.3102/0034654308325693" width="1280" height="960"><figcaption>P26</figcaption></figure>
-<figure id="p27"><img loading="lazy" src="s/p-027.jpg" alt="社會情緒學習 ／ 社會情緒能力/素養 （social emotional competence, SEC） ／ 師生共學 親子共學 親師共學" width="1280" height="960"><figcaption>P27</figcaption></figure>
-<h2 class="ch" id="c28">為何要推動 SEL</h2>
-<figure id="p28"><img loading="lazy" src="s/p-028.jpg" alt="為何要推動SEL" width="1280" height="960"><figcaption>P28</figcaption></figure>
-<figure id="p29"><img loading="lazy" src="s/p-029.jpg" alt="第 29 頁" width="1280" height="960"><figcaption>P29</figcaption></figure>
-<figure id="p30"><img loading="lazy" src="s/p-030.jpg" alt="學生數學數一數二，但是..." width="1280" height="960"><figcaption>P30</figcaption></figure>
-<figure id="p31"><img loading="lazy" src="s/p-031.jpg" alt="某甲：我教我的小孩在學校都是數一數二的！ 某乙：我教我的小孩，在家也都是數一數二的！ 某乙：通常他數到三之前就會乖了" width="1280" height="960"><figcaption>P31</figcaption></figure>
-<figure id="p32"><img loading="lazy" src="s/p-032.jpg" alt="某甲：我教我的小孩在學校都是數一數二的！ 某乙：我教我的小孩，在家也都是數一數二的！ 某乙：通常他數到三之前就會乖了" width="1280" height="960"><figcaption>P32</figcaption></figure>
-<figure id="p33"><img loading="lazy" src="s/p-033.jpg" alt="第 33 頁" width="1280" height="960"><figcaption>P33</figcaption></figure>
-<figure id="p34"><img loading="lazy" src="s/p-034.jpg" alt="全國高中以下學校教職員工自傷自殺通報、死亡人數" width="1280" height="960"><figcaption>P34</figcaption></figure>
-<figure id="p35"><img loading="lazy" src="s/p-035.jpg" alt="預防勝於治療" width="1280" height="960"><figcaption>P35</figcaption></figure>
-<figure id="p36"><img loading="lazy" src="s/p-036.jpg" alt="第 36 頁" width="1280" height="960"><figcaption>P36</figcaption></figure>
-<figure id="p37"><img loading="lazy" src="s/p-037.jpg" alt="Social Return on Investment (SROI)" width="1280" height="960"><figcaption>P37</figcaption></figure>
-<figure id="p38"><img loading="lazy" src="s/p-038.jpg" alt="師生的幸福是 教育的終極目標" width="1280" height="960"><figcaption>P38</figcaption></figure>
-<figure id="p39"><img loading="lazy" src="s/p-039.jpg" alt="OECD：邁向2030年的教育架構 ／ 資料來源： http://www.oecd.org/education/2030/oecd-education-2030-position-paper.pdf ／ 知識 ／ 技能 ／ 態度與價值 ／ 素養 ／ 正規 跨學科 知識論 程序 ／ 認知/後設 社會情緒 身體實作 ／ 個人 地方 社會 全球 ／ 幸福感 ／ 學校 ／ 社區 ／ 家庭" width="1280" height="960"><figcaption>P39</figcaption></figure>
-<figure id="p40"><img loading="lazy" src="s/p-040.jpg" alt="大部份的人可以決定自己有多快樂—林肯 ／ 大部份的人可以決定自己有多快樂—林肯" width="1280" height="960"><figcaption>P40</figcaption></figure>
-<figure id="p41"><img loading="lazy" src="s/p-041.jpg" alt="第 41 頁" width="1280" height="960"><figcaption>P41</figcaption></figure>
-<figure id="p42"><img loading="lazy" src="s/p-042.jpg" alt="幸福有賴後天的學習" width="1280" height="960"><figcaption>P42</figcaption></figure>
-<figure id="p43"><img loading="lazy" src="s/p-043.jpg" alt="哭泣天生就會，快樂卻得經營 不快樂是本能，能快樂是本事 ／ 正負向情緒的不對等：人類先天有「負向偏好(negativity bias)」與「享樂適應(hedonic adaptation)」。 不需帶我去悲傷憤怒，我自己可以找到路。" width="1280" height="960"><figcaption>P43</figcaption></figure>
-<h2 class="ch" id="c44">SEL 所學何事</h2>
-<figure id="p44"><img loading="lazy" src="s/p-044.jpg" alt="SEL所學何事？" width="1280" height="960"><figcaption>P44</figcaption></figure>
-<figure id="p45"><img loading="lazy" src="s/p-045.jpg" alt="第 45 頁" width="1280" height="960"><figcaption>P45</figcaption></figure>
-<h2 class="ch" id="c46">自我覺察</h2>
-<figure id="p46"><img loading="lazy" src="s/p-046.jpg" alt="SEL五大核心能力體驗活動 ／ 自我覺察：情緒覺察與辨識" width="1280" height="960"><figcaption>P46</figcaption></figure>
-<figure id="p47"><img loading="lazy" src="s/p-047.jpg" alt="第 47 頁" width="1280" height="960"><figcaption>P47</figcaption></figure>
-<figure id="p48"><img loading="lazy" src="s/p-048.jpg" alt="第 48 頁" width="1280" height="960"><figcaption>P48</figcaption></figure>
-<figure id="p49"><img loading="lazy" src="s/p-049.jpg" alt="第 49 頁" width="1280" height="960"><figcaption>P49</figcaption></figure>
-<figure id="p50"><img loading="lazy" src="s/p-050.jpg" alt="RULER：情緒智力的五項技能 ／ 耶魯大學情緒智力中心（Marc Brackett 等）發展的全校取向 SEL 方法 ／ R ／ 辨識 Recognizing 辨識自己與他人的情緒 ／ U ／ 理解 Understanding 理解情緒的成因與後果 ／ L ／ 命名 Labeling 用細緻的詞彙為情緒命名 ／ E ／ 表達 Expressing 依情境與對象，恰當地表達情緒 ／ R ／ 調節 Regulating 用有幫助的策略調節情緒 ／ 覺察 ／ 運用 ／ 資料來源：Yale Center for Emotional Intelligence, rulerapproach.org；Br" width="1280" height="960"><figcaption>P50</figcaption></figure>
-<figure id="p51"><img loading="lazy" src="s/p-051.jpg" alt="RULER：情緒智力的五項技能 ／ 耶魯大學情緒智力中心（Marc Brackett 等）發展的全校取向 SEL 方法 ／ R ／ 辨識 Recognizing 辨識自己與他人的情緒 ／ U ／ 理解 Understanding 理解情緒的成因與後果 ／ L ／ 命名 Labeling 用細緻的詞彙為情緒命名 ／ E ／ 表達 Expressing 依情境與對象，恰當地表達情緒 ／ R ／ 調節 Regulating 用有幫助的策略調節情緒 ／ 覺察 ／ 運用 ／ 資料來源：Yale Center for Emotional Intelligence, rulerapproach.org；Br" width="1280" height="960"><figcaption>P51</figcaption></figure>
-<figure id="p52"><img loading="lazy" src="s/p-052.jpg" alt="Nesse, R. M. (1990). Evolutionary explanations of emotions. Human nature, 1(3), 261-289. Fredrickson, B. L. (1998). What good are positive emotions?. Review of general psychology, 2(3), 300-319. Gilbert, P. (2009). The compassionate mind. London: Constable. LeDoux, J. (2012). Rethinking the emotiona" width="1280" height="960"><figcaption>P52</figcaption></figure>
-<figure id="p53"><img loading="lazy" src="s/p-053.jpg" alt="第 53 頁" width="1280" height="960"><figcaption>P53</figcaption></figure>
-<figure id="p54"><img loading="lazy" src="s/p-054.jpg" alt="第 54 頁" width="1280" height="960"><figcaption>P54</figcaption></figure>
-<figure id="p55"><img loading="lazy" src="s/p-055.jpg" alt="情緒與認知 相互影響" width="1280" height="960"><figcaption>P55</figcaption></figure>
-<figure id="p56"><img loading="lazy" src="s/p-056.jpg" alt="第 56 頁" width="1280" height="960"><figcaption>P56</figcaption></figure>
-<figure id="p57"><img loading="lazy" src="s/p-057.jpg" alt="第 57 頁" width="1280" height="960"><figcaption>P57</figcaption></figure>
-<figure id="p58"><img loading="lazy" src="s/p-058.jpg" alt="第 58 頁" width="1280" height="960"><figcaption>P58</figcaption></figure>
-<figure id="p59"><img loading="lazy" src="s/p-059.jpg" alt="https://www.threads.net/@little.fulfillment.project/post/DCg_MQBTim1 ／ Marc A. Brackett ／ 儀表" width="1280" height="960"><figcaption>P59</figcaption></figure>
-<figure id="p60"><img loading="lazy" src="s/p-060.jpg" alt="互動活動 ／ 情緒猜猜樂：田字格（兩兩互動版） ／ ① 選一個今天早上出門的情緒詞 ② 寫下田字格四格線索：身體、動作、引發事件、想法 ③ 送出後拿到自己的配對碼，和身旁夥伴互相輸入對方的配對碼 ④ 猜猜夥伴今天早上是什麼情緒，當面揭曉 ⑤ 回他一句「知音」或「貴人」 ／ 網址：gtyulin-htmlvault.web.app/emotion-tian/?r=NENU1215&amp;mode=pair" width="1280" height="960"><figcaption>P60</figcaption></figure>
-<figure id="p61"><img loading="lazy" src="s/p-061.jpg" alt="第 61 頁" width="1280" height="960"><figcaption>P61</figcaption></figure>
-<figure id="p62"><img loading="lazy" src="s/p-062.jpg" alt="第 62 頁" width="1280" height="960"><figcaption>P62</figcaption></figure>
-<figure id="p63"><img loading="lazy" src="s/p-063.jpg" alt="今天早上出門的情緒 ／ （情緒詞）" width="1280" height="960"><figcaption>P63</figcaption></figure>
-<figure id="p64"><img loading="lazy" src="s/p-064.jpg" alt="A ／ B ／ 謝謝你那麼瞭解我的心情，真是我的知音！ 謝謝你讓我知道心情的不同面向，真是我的貴人！" width="1280" height="960"><figcaption>P64</figcaption></figure>
-<figure id="p65"><img loading="lazy" src="s/p-065.jpg" alt="A ／ B ／ 謝謝你那麼瞭解我的心情，真是我的知音！ 謝謝你讓我知道心情的不同面向，真是我的貴人！" width="1280" height="960"><figcaption>P65</figcaption></figure>
-<figure id="p66"><img loading="lazy" src="s/p-066.jpg" alt="情緒定位 ／ 我現在感到 ／ 情緒名稱" width="1280" height="960"><figcaption>P66</figcaption></figure>
-<figure id="p67"><img loading="lazy" src="s/p-067.jpg" alt="情緒定位 ／ 我現在感到 ／ 情緒名稱 ／ 情境2 ／ 情境1 ／ Why？ ／ 情境3 ／ 情境4 ／ 情境5 ／ Why？ ／ Why？ ／ Why？" width="1280" height="960"><figcaption>P67</figcaption></figure>
-<figure id="p68"><img loading="lazy" src="s/p-068.jpg" alt="情緒定位 ／ 我現在感到 ／ 情緒名稱 ／ 情境2 ／ 情境1 ／ Why？ ／ 情境3 ／ 情境4 ／ 情境5 ／ Why？ ／ Why？ ／ Why？ ／ 情緒資料庫" width="1280" height="960"><figcaption>P68</figcaption></figure>
-<figure id="p69"><img loading="lazy" src="s/p-069.jpg" alt="第 69 頁" width="1280" height="960"><figcaption>P69</figcaption></figure>
-<figure id="p70"><img loading="lazy" src="s/p-070.jpg" alt="Barrett, L. F. (2004). Feelings or words? Understanding the content in self-report ratings of experienced emotion. Journal of Personality and Social Psychology, 87(2), 266–281. https://doi.org/10.1037/0022-3514.87.2.266 ／ 情緒粒度 （Emotional granularity）" width="1280" height="960"><figcaption>P70</figcaption></figure>
-<figure id="p71"><img loading="lazy" src="s/p-071.jpg" alt="第 71 頁" width="1280" height="960"><figcaption>P71</figcaption></figure>
-<figure id="p72"><img loading="lazy" src="s/p-072.jpg" alt="如何練習情緒覺察？" width="1280" height="960"><figcaption>P72</figcaption></figure>
-<figure id="p73"><img loading="lazy" src="s/p-073.jpg" alt="第 73 頁" width="1280" height="960"><figcaption>P73</figcaption></figure>
-<figure id="p74"><img loading="lazy" src="s/p-074.jpg" alt="互動活動 ／ 心情量尺打卡 ／ ① 掃 QR code 或點網址 ② 評現在的愉悅度、能量（1–5） ③ 選一個最貼近的情緒詞（也可以自己寫） ④ 勾選你是從哪些線索察覺到的 ⑤ 可「加入主畫面」，之後隨時打卡；全場統計出現在講者畫面 ／ 網址：gtyulin-htmlvault.web.app/mood-meter/?r=NENU1215" width="1280" height="960"><figcaption>P74</figcaption></figure>
-<h2 class="ch" id="c75">自我管理</h2>
-<figure id="p75"><img loading="lazy" src="s/p-075.jpg" alt="SEL五大核心能力體驗活動 ／ 自我管理" width="1280" height="960"><figcaption>P75</figcaption></figure>
-<figure id="p76"><img loading="lazy" src="s/p-076.jpg" alt="情緒調節是回應情緒需求" width="1280" height="960"><figcaption>P76</figcaption></figure>
-<figure id="p77"><img loading="lazy" src="s/p-077.jpg" alt="第 77 頁" width="1280" height="960"><figcaption>P77</figcaption></figure>
-<figure id="p78"><img loading="lazy" src="s/p-078.jpg" alt="第 78 頁" width="1280" height="960"><figcaption>P78</figcaption></figure>
-<figure id="p79"><img loading="lazy" src="s/p-079.jpg" alt="互動活動 ／ 心情背後的需要：互相同理 ／ ① 輸入代號加入 ② 寫下今天的心情，AI 提示背後可能的需要，按完成 ③ 講者分派：系統隨機分給你一位別人的心情 ④ 看完他的心情與需要，寫一句同理的話給他（可錄音） ⑤ 你也會收到別人寫給你的話，替它給 1–3 顆 ❤️ ／ 網址：gtyulin-htmlvault.web.app/need-match/?r=NENU1215&amp;mode=rand" width="1280" height="960"><figcaption>P79</figcaption></figure>
-<figure id="p80"><img loading="lazy" src="s/p-080.jpg" alt="情緒的核心主題、內在需求與表達方式 ／ https://chatgpt.com/share/690bd2fe-451c-8011-b288-4e76ea994d51" width="1280" height="960"><figcaption>P80</figcaption></figure>
-<figure id="p81"><img loading="lazy" src="s/p-081.jpg" alt="情緒的核心主題、內在需求與表達方式 ／ https://chatgpt.com/share/690bd2fe-451c-8011-b288-4e76ea994d51" width="1280" height="960"><figcaption>P81</figcaption></figure>
-<figure id="p82"><img loading="lazy" src="s/p-082.jpg" alt="人的基本需求" width="1280" height="960"><figcaption>P82</figcaption></figure>
-<figure id="p83"><img loading="lazy" src="s/p-083.jpg" alt="情緒表達，其實表達的是..." width="1280" height="960"><figcaption>P83</figcaption></figure>
-<figure id="p84"><img loading="lazy" src="s/p-084.jpg" alt="情緒表達，其實表達的是... ／ 需求" width="1280" height="960"><figcaption>P84</figcaption></figure>
-<figure id="p85"><img loading="lazy" src="s/p-085.jpg" alt="自我調節" width="1280" height="960"><figcaption>P85</figcaption></figure>
-<figure id="p86"><img loading="lazy" src="s/p-086.jpg" alt="5-4-3-2-1著陸技巧 (5-4-3-2-1 Grouding Technique) ／ 一種幫助你回到當下，避免負面思考和焦慮的練習。 透過感官感知周圍的事物，有助於找回對環境的控制感，並平復情緒。 你可以在任何地方進行這個練習，例如在家裡、學校、車裡或人群中。 這個練習可以坐著、站著或躺著進行。" width="1280" height="960"><figcaption>P86</figcaption></figure>
-<figure id="p87"><img loading="lazy" src="s/p-087.jpg" alt="5-4-3-2-1 ／ 首先，深呼吸，從鼻子吸氣，從嘴巴呼氣。 觀察你周圍的環境，找出五件你可以看見的東西。 接著，列出4件你可以觸摸的東西。 然後，聆聽三種你可以聽到的聲音。 接下來，嘗試找到兩種你可以聞到的氣味。 最後，列出一種你感受到的情緒。" width="1280" height="960"><figcaption>P87</figcaption></figure>
-<figure id="p88"><img loading="lazy" src="s/p-088.jpg" alt="5-4-3-2-1 ／ 首先，深呼吸，從鼻子吸氣，從嘴巴呼氣。 觀察你周圍的環境，找出五件你可以看見的東西。 接著，列出4件你可以觸摸的東西。 然後，聆聽三種你可以聽到的聲音。 接下來，嘗試找到兩種你可以聞到的氣味。 最後，列出一種你感受到的情緒。" width="1280" height="960"><figcaption>P88</figcaption></figure>
-<figure id="p89"><img loading="lazy" src="s/p-089.jpg" alt="5-4-3-2-1著陸技巧 (5-4-3-2-1 Grouding Technique) ／ https://youtu.be/sXPWTpZ8frM?si=N1U0lQd14h4sKMVo" width="1280" height="960"><figcaption>P89</figcaption></figure>
-<figure id="p90"><img loading="lazy" src="s/p-090.jpg" alt="RELAX AND BREATHE: Do Nothing for 10 Minutes" width="1280" height="960"><figcaption>P90</figcaption></figure>
-<figure id="p91"><img loading="lazy" src="s/p-091.jpg" alt="Breathe with the Shapes" width="1280" height="960"><figcaption>P91</figcaption></figure>
-<figure id="p92"><img loading="lazy" src="s/p-092.jpg" alt="Deep Breathing with Shapes - Coping Skills for Kids" width="1280" height="960"><figcaption>P92</figcaption></figure>
-<figure id="p93"><img loading="lazy" src="s/p-093.jpg" alt="第 93 頁" width="1280" height="960"><figcaption>P93</figcaption></figure>
-<figure id="p94"><img loading="lazy" src="s/p-094.jpg" alt="情緒是動態歷程" width="1280" height="960"><figcaption>P94</figcaption></figure>
-<figure id="p95"><img loading="lazy" src="s/p-095.jpg" alt="第 95 頁" width="1280" height="960"><figcaption>P95</figcaption></figure>
-<figure id="p96"><img loading="lazy" src="s/p-096.jpg" alt="情境 ／ 注意 ／ 評估與評價 ／ 反應 ／ Gross（1989）的情緒調節歷程 ／ 情緒辨識/覺察是 情緒調節的第一步" width="1280" height="960"><figcaption>P96</figcaption></figure>
-<figure id="p97"><img loading="lazy" src="s/p-097.jpg" alt="轉念：認知重評" width="1280" height="960"><figcaption>P97</figcaption></figure>
-<figure id="p98"><img loading="lazy" src="s/p-098.jpg" alt="第 98 頁" width="1280" height="960"><figcaption>P98</figcaption></figure>
-<figure id="p99"><img loading="lazy" src="s/p-099.jpg" alt="第 99 頁" width="1280" height="960"><figcaption>P99</figcaption></figure>
-<figure id="p100"><img loading="lazy" src="s/p-100.jpg" alt="可惡 ／ 可是 ／ 那麼 ／ ____事情都發生了 ／ ____事件 ／ 重新詮釋/改進做法 ／ 可可那四姊妹 ／ 可能 ／ 同理/暫時化/特殊化/向下比較" width="1280" height="960"><figcaption>P100</figcaption></figure>
-<figure id="p101"><img loading="lazy" src="s/p-101.jpg" alt="第 101 頁" width="1280" height="960"><figcaption>P101</figcaption></figure>
-<figure id="p102"><img loading="lazy" src="s/p-102.jpg" alt="第 102 頁" width="1280" height="960"><figcaption>P102</figcaption></figure>
-<figure id="p103"><img loading="lazy" src="s/p-103.jpg" alt="互動活動 ／ 可可三兄弟：轉念練習 ／ ① 掃 QR code 或點網址 ② 想一件最近讓你心情起伏的事，跟 AI 說說看 ③ AI 陪你走四步：可惡 → 可是 → 可能 → 那麼 ④ 用「可能……」換個角度（可點可可那四姊妹提示），用「那麼」想一個行動 ⑤ 匿名，不留存對話；只開放到今天 23:59 ／ 網址：gtyulin-htmlvault.web.app/emotion-ninegrid/coach-nenu1215.html?p=kk3&amp;r=NENU1215" width="1280" height="960"><figcaption>P103</figcaption></figure>
-<figure id="p104"><img loading="lazy" src="s/p-104.jpg" alt="https://counseling.sa.ntnu.edu.tw/正念的日常正念生活的七個態度/" width="1280" height="960"><figcaption>P104</figcaption></figure>
-<figure id="p105"><img loading="lazy" src="s/p-105.jpg" alt="自我慈悲 （Self-Compassion） ／ 善待自己 (Self-Kindness)： 停止自我苛責與懲罰，在感到痛苦時像照顧好朋友一樣安撫自己。 共通人性 (Common Humanity)： 體認到脆弱、犯錯與受苦是全人類共同的經驗，減少孤立感，明白自己並不孤單。 正念覺察當下 (Mindfulness)： 如實客觀地覺察當下的負面情緒與身體感受，不壓抑也不過度放大，穩定地與自己同在。" width="1280" height="960"><figcaption>P105</figcaption></figure>
-<figure id="p106"><img loading="lazy" src="s/p-106.jpg" alt="從情緒調節方法 到情緒調節策略" width="1280" height="960"><figcaption>P106</figcaption></figure>
-<figure id="p107"><img loading="lazy" src="s/p-107.jpg" alt="第 107 頁" width="1280" height="960"><figcaption>P107</figcaption></figure>
-<figure id="p108"><img loading="lazy" src="s/p-108.jpg" alt="情境 ／ 注意 ／ 評估與評價 ／ 反應 ／ Gross（1989）的情緒調節歷程 ／ 計畫 預備 健身營養 作息 人際關係 感恩 自我慈悲 修養品格 學習成長 ／ 迴避情境 轉移焦點 正念專注 成長型思考 ／ 情緒覺察 需求覺察 呼吸、身體姿態調整 認知重評（轉念） ／ 轉移注意 擴展經驗 人際支持 學習成長 專業支持" width="1280" height="960"><figcaption>P108</figcaption></figure>
-<figure id="p109"><img loading="lazy" src="s/p-109.jpg" alt="事件前預防 / 事件當下控制 / 事後調節 用多會出事 / 太多要控制 / 多多益善 靠外物環境 / 靠自己內控 消耗心力健康 / 身心成長 ／ 各種情緒調適方法要考量的有？" width="1280" height="960"><figcaption>P109</figcaption></figure>
-<figure id="p110"><img loading="lazy" src="s/p-110.jpg" alt="第 110 頁" width="1280" height="960"><figcaption>P110</figcaption></figure>
-<figure id="p111"><img loading="lazy" src="s/p-111.jpg" alt="第 111 頁" width="1280" height="960"><figcaption>P111</figcaption></figure>
-<figure id="p112"><img loading="lazy" src="s/p-112.jpg" alt="第 112 頁" width="1280" height="960"><figcaption>P112</figcaption></figure>
-<figure id="p113"><img loading="lazy" src="s/p-113.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P113</figcaption></figure>
-<figure id="p114"><img loading="lazy" src="s/p-114.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P114</figcaption></figure>
-<figure id="p115"><img loading="lazy" src="s/p-115.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P115</figcaption></figure>
-<figure id="p116"><img loading="lazy" src="s/p-116.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P116</figcaption></figure>
-<figure id="p117"><img loading="lazy" src="s/p-117.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P117</figcaption></figure>
-<figure id="p118"><img loading="lazy" src="s/p-118.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P118</figcaption></figure>
-<figure id="p119"><img loading="lazy" src="s/p-119.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P119</figcaption></figure>
-<figure id="p120"><img loading="lazy" src="s/p-120.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P120</figcaption></figure>
-<figure id="p121"><img loading="lazy" src="s/p-121.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P121</figcaption></figure>
-<figure id="p122"><img loading="lazy" src="s/p-122.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P122</figcaption></figure>
-<figure id="p123"><img loading="lazy" src="s/p-123.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P123</figcaption></figure>
-<figure id="p124"><img loading="lazy" src="s/p-124.jpg" alt="壓力調適" width="1280" height="960"><figcaption>P124</figcaption></figure>
-<h2 class="ch" id="c125">社會覺察</h2>
-<figure id="p125"><img loading="lazy" src="s/p-125.jpg" alt="SEL五大核心能力體驗活動 ／ 社會覺察" width="1280" height="960"><figcaption>P125</figcaption></figure>
-<figure id="p126"><img loading="lazy" src="s/p-126.jpg" alt="社會覺察：人際地雷" width="1280" height="960"><figcaption>P126</figcaption></figure>
-<figure id="p127"><img loading="lazy" src="s/p-127.jpg" alt="人際關係 ／ 我的界線/地雷" width="1280" height="960"><figcaption>P127</figcaption></figure>
-<figure id="p128"><img loading="lazy" src="s/p-128.jpg" alt="人際關係 ／ 我的界線/地雷 ／ 列舉常見引發爭執的事情 組員挑選在意與否的標示（O X）握在手中 猜測有多少人會在意（看誰猜得最準） 揭曉在意情形，並說明為何在意" width="1280" height="960"><figcaption>P128</figcaption></figure>
-<figure id="p129"><img loading="lazy" src="s/p-129.jpg" alt="第 129 頁" width="1280" height="960"><figcaption>P129</figcaption></figure>
-<figure id="p130"><img loading="lazy" src="s/p-130.jpg" alt="第 130 頁" width="1280" height="960"><figcaption>P130</figcaption></figure>
-<figure id="p131"><img loading="lazy" src="s/p-131.jpg" alt="互動活動 ／ 我的人際地雷 ／ ① 輸入組別，加入小組 ② 講者翻出一張情境卡（師範生常見的人際情境） ③ 這件事發生在你身上，你會在意（X）還是不在意（O）？ ④ 猜猜看：包含你自己，這組有幾人選 X ⑤ 揭曉在意的情形，說說為什麼在意 ／ 網址：gtyulin-htmlvault.web.app/my-boundary/?r=NENU1215" width="1280" height="960"><figcaption>P131</figcaption></figure>
-<figure id="p132"><img loading="lazy" src="s/p-132.jpg" alt="社會覺察：感恩" width="1280" height="960"><figcaption>P132</figcaption></figure>
-<figure id="p133"><img loading="lazy" src="s/p-133.jpg" alt="感恩 因為感知到某人對自己付出而產生被關懷的正向情緒，而想要感謝及回報的意圖。" width="1280" height="960"><figcaption>P133</figcaption></figure>
-<figure id="p134"><img loading="lazy" src="s/p-134.jpg" alt="https://notebooklm.google.com/notebook/3af86e6a-11f8-4cc4-96a1-91c915aee17e?artifactId=d9259cdc-f5f4-42f6-b410-b93160d1dbd9 ／ 感恩的益處" width="1280" height="960"><figcaption>P134</figcaption></figure>
-<figure id="p135"><img loading="lazy" src="s/p-135.jpg" alt="他人額外重大的付出、 他人平常義務之付出、 日常生活的美好事物、小確幸、好笑 自己身體心理 逆境或他人之傷害 受益自己的對象 ／ 值得感謝的對象" width="1280" height="960"><figcaption>P135</figcaption></figure>
-<figure id="p136"><img loading="lazy" src="s/p-136.jpg" alt="知恩：察覺注意 感恩：感受幸福 謝恩：表達感謝 報恩：回報付出(直接報恩、行為改變、傳遞恩惠) HOW TO 感恩日記、感恩卡、感恩信、感恩行動 ／ 感恩的表現" width="1280" height="960"><figcaption>P136</figcaption></figure>
-<h2 class="ch" id="c137">人際關係</h2>
-<figure id="p137"><img loading="lazy" src="s/p-137.jpg" alt="SEL五大核心能力體驗活動 ／ 人際關係" width="1280" height="960"><figcaption>P137</figcaption></figure>
-<figure id="p138"><img loading="lazy" src="s/p-138.jpg" alt="人際關係技巧：非暴力溝通" width="1280" height="960"><figcaption>P138</figcaption></figure>
-<figure id="p139"><img loading="lazy" src="s/p-139.jpg" alt="非暴力溝通" width="1280" height="960"><figcaption>P139</figcaption></figure>
-<figure id="p140"><img loading="lazy" src="s/p-140.jpg" alt="非暴力溝通（NVC）是什麼 ／ • 由 Marshall Rosenberg 提出（Rosenberg, 2015） • 核心不是「說話要客氣」 • 而是把對話從評斷與指責，拉回到 事實、感受、需要、請求 ／ 誠實表達自己 ／ 帶著同理聆聽對方" width="1280" height="960"><figcaption>P140</figcaption></figure>
-<figure id="p141"><img loading="lazy" src="s/p-141.jpg" alt="非暴力溝通的起點：意圖 ／ 資料來源：教育電臺《SEL解憂會客室》EP18〈非暴力溝通〉，來賓：簡菲莉校長 ／ 「我們的意圖是期待跟對方連結， 而不是爭一個輸贏。」 連結的對象也包括自己：我們常常跟自己斷了線。 ／ 二分法 → 控制模式（power over） 誰對誰錯、誰輸誰贏、誰該被讚美、誰該被懲罰，急著立刻分出結果。 賦能模式（power with） 讓衝突雙方各自的需要被看見、互相被看見。 只要有一方願意，就從那一方先開始。 ／ 「在對的跟錯的草原中間，有一塊地方不要談對錯。」 （意象出自魯米的詩，Rosenberg 常引用；power over／with 一詞源自 M. P. Fol" width="1280" height="960"><figcaption>P141</figcaption></figure>
-<figure id="p142"><img loading="lazy" src="s/p-142.jpg" alt="四個要素，各有一個「容易混淆的對手」 ／ 資料來源：教育電臺《SEL解憂會客室》EP18〈非暴力溝通〉，來賓：簡菲莉校長 ／ 三個關鍵：自我同理 → 同理他人 → 誠實表達 ／ 觀察 ／ ≠ ／ 評論 ／ 「你永遠不知道要收拾房間」——加了「永遠、總是、從來」就是評論；孩子會回「我上禮拜有整理啊」 ／ 感受 ／ ≠ ／ 想法 ／ 「我現在很生氣」是感受；「我怎麼會養出這種小孩」是想法——腦補了好多，劇情超展開 ／ 需要 ／ ≠ ／ 策略 ／ 媽媽的需要是「負責任」，孩子的需要是「放鬆、休息」；「我數到三，手機收起來」是策略 ／ 請求 ／ ≠ ／ 要求 ／ 要求：你不照我說的做，我會生氣。請求：" width="1280" height="960"><figcaption>P142</figcaption></figure>
-<figure id="p143"><img loading="lazy" src="s/p-143.jpg" alt="溝通之前" width="1280" height="960"><figcaption>P143</figcaption></figure>
-<figure id="p144"><img loading="lazy" src="s/p-144.jpg" alt="開口之前：停！看！走！ ／ 停 ／ 心裡先喊「停！」，中斷自動反應 ／ 看 ／ 我現在是什麼情緒？身體有什麼反應？ ／ 走 ／ 選擇回應：深呼吸、換個說法、暫時離開，或平靜溝通 ／ 演練：三人一組（情境演員／反應者／觀察員），約 15 分鐘" width="1280" height="960"><figcaption>P144</figcaption></figure>
-<figure id="p145"><img loading="lazy" src="s/p-145.jpg" alt="互動活動 ／ 「停」的體驗：頌缽 ／ 網址：gtyulin-htmlvault.web.app/singing-bowl/ ／ 點一下敲缽，或沿缽緣慢慢畫圈讓它唱 （記得打開手機聲音）" width="1280" height="960"><figcaption>P145</figcaption></figure>
-<figure id="p146"><img loading="lazy" src="s/p-146.jpg" alt="同理傾聽：接收對方的四要素 ／ • 聽見對方話語背後的觀察、感受、需要、請求 • 先猜對方的感受與需要 • 用「疑問句」確認，而不是下結論 ／ 對方的情緒被接住之前，說明通常聽不進去" width="1280" height="960"><figcaption>P146</figcaption></figure>
-<figure id="p147"><img loading="lazy" src="s/p-147.jpg" alt="向小妹妹學情緒表達與溝通 ／ https://youtu.be/9OaGn_K4k5U?si=hZVYyUeYknNCbInN" width="1280" height="960"><figcaption>P147</figcaption></figure>
-<figure id="p148"><img loading="lazy" src="s/p-148.jpg" alt="仔細看，小妹妹用了哪些溝通的方法 ／ 承認（調節）自己的感受 表達自己的感受（傷心、生氣） 關心（同理）對方 重新解釋情境：個別化、暫時化（今年…明年..） 轉移注意力到其他有興（樂）趣的事情 提出建設性的協商" width="1280" height="960"><figcaption>P148</figcaption></figure>
-<h2 class="ch" id="c149">負責任的決定</h2>
-<figure id="p149"><img loading="lazy" src="s/p-149.jpg" alt="SEL五大核心能力體驗活動 ／ 負責任的決定" width="1280" height="960"><figcaption>P149</figcaption></figure>
-<figure id="p150"><img loading="lazy" src="s/p-150.jpg" alt="第 150 頁" width="1280" height="960"><figcaption>P150</figcaption></figure>
-<figure id="p151"><img loading="lazy" src="s/p-151.jpg" alt="第 151 頁" width="1280" height="960"><figcaption>P151</figcaption></figure>
-<figure id="p152"><img loading="lazy" src="s/p-152.jpg" alt="第 152 頁" width="1280" height="960"><figcaption>P152</figcaption></figure>
-<figure id="p153"><img loading="lazy" src="s/p-153.jpg" alt="情緒公約 Charter ／ RULER 核心工具 1／4 ｜ 全校系統性取向：從教職員開始，再到班級 ／ 全體共同訂定的約定：先談「我們想要有什麼感受」，再談能帶來這些感受的行為。 ／ 做法：三個問題 1 在這個班，我們希望彼此有什麼感受？（被尊重、安心、有歸屬……） 2 哪些具體行為能帶來這些感受？ 3 出現不舒服的感受或衝突時，我們約定怎麼處理？ ／ 高中班級可以這樣做 ▪ 開學班會用世界咖啡館分桌討論三個問題 ▪ AI 把各桌紀錄整理成公約草案，全班逐條修訂、表決、簽名張貼 ▪ 段考後、衝突後回頭檢視：我們有做到嗎？要修改哪一條？ ／ 資料來源：rulerapproach.org；Br" width="1280" height="960"><figcaption>P153</figcaption></figure>
-<figure id="p154"><img loading="lazy" src="s/p-154.jpg" alt="第 154 頁" width="1280" height="960"><figcaption>P154</figcaption></figure>
-<figure id="p155"><img loading="lazy" src="s/p-155.jpg" alt="第 155 頁" width="1280" height="960"><figcaption>P155</figcaption></figure>
-<figure id="p156"><img loading="lazy" src="s/p-156.jpg" alt="第 156 頁" width="1280" height="960"><figcaption>P156</figcaption></figure>
-<figure id="p157"><img loading="lazy" src="s/p-157.jpg" alt="互動活動 ／ 情緒公約・世界咖啡館 ／ ① 4 人一組，共三輪；輸入代號、選角色（桌長／組員） ② 每輪輸入組別配對，先簡短寫下意見 ③ 現場輪流分享：桌長逐一錄音（每人 1–2 分鐘），自動轉文字 ④ 投「最欣賞」「最有啟發」 ⑤ AI 歸納大家的公約，原始發言都保留 ／ 網址：gtyulin-htmlvault.web.app/charter-cafe/?r=NENU1215" width="1280" height="960"><figcaption>P157</figcaption></figure>
-<figure id="p158"><img loading="lazy" src="s/p-158.jpg" alt="SEL 不是「多出來的工作」， 而是讓工作更順暢、更省力的工具 ／ 學生回校接得住 ／ 學校合作更順 ／ 第一線大人更有韌性" width="1280" height="960"><figcaption>P158</figcaption></figure>
-<h2 class="ch" id="c159">總結：Takeaway</h2>
-<figure id="p159"><img loading="lazy" src="s/p-159.jpg" alt="互動活動 ／ 今日 Takeaway ／ ① 今天哪些內容最有感？ ② 為什麼？回到學校想怎麼用？ ③ 寫下來（也可以截圖、錄音） ④ 送出後貼上卡片牆 署名可留空；想收到今天的整理，可留 email（選填） ／ 網址：gtyulin-htmlvault.web.app/takeaway/?r=NENU1215" width="1280" height="960"><figcaption>P159</figcaption></figure>
-<h2 class="ch" id="c160">補充：PERMA</h2>
-<figure id="p160"><img loading="lazy" src="s/p-160.jpg" alt="SEL所學何事？" width="1280" height="960"><figcaption>P160</figcaption></figure>
-<figure id="p161"><img loading="lazy" src="s/p-161.jpg" alt="你最近PERMA了嗎？ ／ SEL所學何事？" width="1280" height="960"><figcaption>P161</figcaption></figure>
-<figure id="p162"><img loading="lazy" src="s/p-162.jpg" alt="你最近PERMA了嗎？ ／ 分享一件你最近一個月覺得感恩的事情 分享一件你最近一個月全心投入而且覺得很充實的事情 分享一件你最近一個月發生讓你感受到愛、支持與連結的人際互動時刻 分享一件你最近一個月所做，讓你覺得生活有價值，找到歸屬感，並為比自身更宏大目標而努力的事情 分享一件你最近一個月所做，達成自己設定目標的事情" width="1280" height="960"><figcaption>P162</figcaption></figure>
-<figure id="p163"><img loading="lazy" src="s/p-163.jpg" alt="第 163 頁" width="1280" height="960"><figcaption>P163</figcaption></figure>
-<figure id="p164"><img loading="lazy" src="s/p-164.jpg" alt="補充活動 ／ 你最近 PERMA 了嗎？我的 PERMA 記事 ／ ① 從 P 正向情緒、E 投入、R 人際關係、M 意義、A 成就選一類 ② 寫下（或用說的）最近一個月的一件事 ③ AI 畫成一張「我的 PERMA 記事」 ④ 可以匿名貼到大家的公布欄（依 PERMA 分類） ／ 網址：gtyulin-htmlvault.web.app/perma-note/?r=NENU1215" width="1280" height="960"><figcaption>P164</figcaption></figure>
-<h2 class="ch" id="c165">補充：情緒調節方法</h2>
-<figure id="p165"><img loading="lazy" src="s/p-165.jpg" alt="情緒調節方法分享" width="1280" height="960"><figcaption>P165</figcaption></figure>
-<figure id="p166"><img loading="lazy" src="s/p-166.jpg" alt="情緒調節方法分享 ／ https://gtyulin-htmlvault.web.app/emotion-regulation/?r=NENU1215" width="1280" height="960"><figcaption>P166</figcaption></figure>
-<figure id="p167"><img loading="lazy" src="s/p-167.jpg" alt="情緒調節方法分享 ／ https://gtyulin-htmlvault.web.app/emotion-regulation/sort.html?r=NENU1215" width="1280" height="960"><figcaption>P167</figcaption></figure>
-</section>
+<section class="ov" id="ovToc"><div class="ovh"><h2>目錄（點一頁跳過去）</h2><button class="btn small" data-close>關閉</button></div>
+<div class="ovb"><p class="intro">鍵盤 ← → 或空白鍵翻頁，手機左右滑動；藍框是可以點的連結（部分影片、外部網站在中國大陸可能打不開）。⬇ PDF 是整份簡報，建議在臺灣期間先下載保存。</p><div class="thumbs" id="thumbs"></div></div></section>
 
-<section class="panel hide" id="pTools">
-<p class="intro">每個練習都可以反覆做，按「存下來」會記在這台裝置的瀏覽器裡。想留紀錄，可以按最下面的「全部匯出成文字」或「列印／存成 PDF」。</p>
+<section class="ov" id="ovTools"><div class="ovh"><h2>自己練習：今天的互動活動，一個人也能做</h2><button class="btn small" data-close>回到簡報</button></div>
+<div class="ovb">
+<p class="intro">寫的內容只存在這台裝置的瀏覽器裡，不會上傳、也不用登入。簡報上的 QR code 是研習當天的線上活動，之後請改用這裡。</p>
 <div id="tools"></div>
 <div class="dl noprint"><button class="btn ghost" id="exportAll">全部匯出成文字（複製）</button><button class="btn ghost" onclick="window.print()">列印／存成 PDF（只印展開的練習）</button><span id="expMsg" class="saved"></span></div>
-</section>
-</main>
-<footer>情緒儀表板（Mood Meter）：Marc Brackett／耶魯大學情緒智力中心 RULER；中文詞彙取自小實現 Little Fulfillment Project 版本。「可可三兄弟」轉念法改編自莊越翔老師。活動設計：張雨霖。本網頁是課堂學習材料，不是心理治療；需要協助時，請找學校的心理輔導中心或專業人員。</footer>
+<p class="hint" style="margin-top:20px">情緒儀表板（Mood Meter）：Marc Brackett／耶魯大學情緒智力中心 RULER；中文詞彙取自小實現 Little Fulfillment Project 版本。「可可三兄弟」轉念法改編自莊越翔老師。活動設計：張雨霖。這是課堂學習材料，不是心理治療；需要協助時，請找學校的心理輔導中心或專業人員。</p>
+</div></section>
 
 <script>
+
 const WORDS = [["勃然大怒的", "驚慌失措的", "備感壓力的", "緊張不安的", "震驚的", "驚喜的", "振奮的", "歡慶的", "心花怒放的", "欣喜若狂的"], ["憤怒的", "氣沖沖地", "沮喪的", "神經緊繃的", "錯愕的", "亢奮的", "愉悅的", "有動力的", "受到啟發的", "興高采烈的"], ["火冒三丈的", "受到驚嚇的", "生氣的", "緊張的", "坐立難安的", "精力充沛的", "生氣勃勃的", "興奮的", "樂觀的", "熱情洋溢的"], ["焦慮的", "憂慮不安的", "擔心的", "被激怒的", "被惹惱的", "開心的", "集中的", "快樂的", "驕傲的", "興奮激動的"], ["反感的", "困擾的", "在意的", "忐忑不安的", "不太高興", "令人愉悅的", "欣喜的", "有希望的", "好玩的", "幸福的"], ["厭惡的", "死氣沉沉", "失望的", "低落的", "提不起勁的", "自在的", "隨和的", "知足的", "充滿愛的", "心滿意足的"], ["悲觀的", "鬱鬱寡歡", "洩氣的", "難過的", "無聊的", "平靜的", "安全的", "滿意的", "滿懷感激的", "感動的"], ["疏離的", "悲慘的", "孤單的", "心灰意冷", "疲累的", "放鬆的", "冷靜的", "寧靜的", "有福氣的", "平衡的"], ["消沉的", "抑鬱的", "悶悶不樂", "精疲力竭", "疲勞的", "柔和的", "沉思的", "平和的", "舒服的", "無憂無慮"], ["絕望的", "無望的", "孤寂的", "疲憊不堪的", "被榨乾的", "昏昏欲睡", "安於現狀的", "平靜的", "舒適的", "安詳的"]];   // 10×10：上＝高能量、左＝不愉快
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -280,11 +118,7 @@ const K = "nenu1215_";
 const load = id => { try { return JSON.parse(localStorage.getItem(K + id)) || []; } catch { return []; } };
 const store = (id, v) => { try { localStorage.setItem(K + id, JSON.stringify(v)); return true; } catch { alert("這個瀏覽器無法儲存（可能是無痕模式），請改用一般模式，或把內容複製下來。"); return false; } };
 const now = () => { const d = new Date(); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hide", p.id !== b.dataset.p));
-  window.scrollTo(0, 0);
-});
+
 const QCOL = r => c => (r < 5 ? (c < 5 ? "#f2b3aa" : "#f6e59a") : (c < 5 ? "#a9c8ee" : "#bfe2b2"));
 const ALLWORDS = WORDS.flat();
 const NEEDS = ["安全感","被理解","被尊重","被接納","休息","放鬆","陪伴／連結","支持","自主（自己決定）","公平","被肯定","成就感","意義感","秩序／可預期","清楚的資訊","玩樂","成長","貢獻","隱私","健康"];
@@ -442,6 +276,64 @@ $("#exportAll").onclick = async () => {
   try { await navigator.clipboard.writeText(out); $("#expMsg").textContent = "已複製，可以貼到記事本保存 ✓"; }
   catch { const a = document.createElement("textarea"); a.value = out; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); $("#expMsg").textContent = "已複製 ✓"; }
 };
+
+
+// ===== 翻頁式簡報 =====
+const N = 167, LINKS = [[], [], [], [], [], [], [], [], [], [], [], [], [{"u": "https://www.facebook.com/share/p/17CD2TXANP/", "x": 5.19, "y": 92.89, "w": 46.01, "h": 3.56}], [{"u": "https://www.facebook.com/share/p/17CD2TXANP/", "x": 5.19, "y": 91.22, "w": 46.01, "h": 3.56}], [], [], [], [{"u": "https://casel.org/fundamentals-of-sel/what-is-the-casel-framework", "x": 36.94, "y": 90.46, "w": 36.71, "h": 2.22}], [], [], [], [], [{"u": "https://drive.google.com/open?id=1UjIlK0fcyAMZU-EiXs7z8OxntTnYA2hn&usp=drive_fs", "x": 17.61, "y": 5.03, "w": 69.42, "h": 4.44}], [], [{"u": "https://schoolguide.casel.org/what-is-sel/what-is-sel/", "x": 6.49, "y": 94.2, "w": 44.82, "h": 3.11}], [], [], [], [], [], [], [], [], [], [], [], [], [], [{"u": "http://www.oecd.org/education/2030/oecd-education-2030-position-paper.pdf", "x": 24.57, "y": 94.53, "w": 56.43, "h": 2.67}], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [{"u": "https://www.threads.net/@little.fulfillment.project/post/DCg_MQBTim1", "x": 3.43, "y": 91.52, "w": 59.68, "h": 3.11}, {"u": "https://www.facebook.com/drmarcbrackett", "x": 72.58, "y": 88.81, "w": 14.26, "h": 3.11}], [{"u": "https://gtyulin-htmlvault.web.app/emotion-tian/?r=MY1211", "x": 49.82, "y": 91.99, "w": 45.91, "h": 2.44}], [], [], [], [], [], [], [], [], [], [{"u": "https://doi.org/10.1037/0022-3514.87.2.266", "x": 25.27, "y": 92.94, "w": 29.29, "h": 2.44}], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/mood-meter/?r=MY1211", "x": 57.98, "y": 91.99, "w": 37.75, "h": 2.44}], [], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/need-match/?r=MY1211&mode=rand", "x": 50.16, "y": 91.99, "w": 45.57, "h": 2.44}], [{"u": "https://chatgpt.com/share/690bd2fe-451c-8011-b288-4e76ea994d51", "x": 3.11, "y": 92.54, "w": 58.74, "h": 3.11}], [{"u": "https://chatgpt.com/share/690bd2fe-451c-8011-b288-4e76ea994d51", "x": 3.11, "y": 92.54, "w": 58.74, "h": 3.11}], [], [], [], [], [], [], [], [{"u": "http://www.youtube.com/watch?v=sXPWTpZ8frM", "x": 1.81, "y": 20.67, "w": 96.38, "h": 72.29}, {"u": "https://youtu.be/sXPWTpZ8frM?si=N1U0lQd14h4sKMVo", "x": 2.75, "y": 95.38, "w": 48.66, "h": 3.11}], [{"u": "http://www.youtube.com/watch?v=aXItOY0sLRY", "x": 2.28, "y": 15.33, "w": 95.44, "h": 71.58}], [{"u": "http://www.youtube.com/watch?v=HiGXlYuQuv4", "x": 1.55, "y": 13.66, "w": 96.9, "h": 72.68}], [{"u": "http://www.youtube.com/watch?v=6hSkmmNU7PM", "x": 4.71, "y": 16.03, "w": 90.58, "h": 67.94}], [], [], [], [], [], [{"u": "https://focuschool.com/%E6%AD%A3%E5%90%91%E8%BD%89%E5%BF%B5%E7%9A%843%E6%AD%A5%E9%A9%9F/?fbclid=IwAR3qkjS9ZZx2ZlDJcWSirXY3ydoSrRku3yzcp4AhgyJUxY3puBSEJ4L7E-A", "x": 1.67, "y": 8.01, "w": 96.67, "h": 67.84}], [], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/emotion-ninegrid/coach-my1211.html?p=kk3&r=MY1211", "x": 35.08, "y": 87.9, "w": 59.26, "h": 2.44}], [{"u": "https://notebooklm.google.com/notebook/19abbfc1-7a04-4c1c-b970-ccefdb51714e?artifactId=944dea50-1c93-4f6c-a93f-0c6d12a8e110", "x": 0.0, "y": 12.79, "w": 100.0, "h": 74.42}, {"u": "https://counseling.sa.ntnu.edu.tw/%E6%AD%A3%E5%BF%B5%E7%9A%84%E6%97%A5%E5%B8%B8%E6%AD%A3%E5%BF%B5%E7%94%9F%E6%B4%BB%E7%9A%84%E4%B8%83%E5%80%8B%E6%85%8B%E5%BA%A6/", "x": 3.31, "y": 93.14, "w": 57.09, "h": 3.11}], [], [], [], [], [], [], [], [], [], [], [], [], [], [{"u": "http://www.youtube.com/watch?v=6k6DmvojSlQ", "x": 2.08, "y": 19.54, "w": 95.84, "h": 71.88}], [], [], [], [], [], [], [], [], [{"u": "http://www.youtube.com/watch?v=DuXxb9Izvcg", "x": 14.76, "y": 37.67, "w": 70.48, "h": 52.86}], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/my-boundary/?r=MY1211", "x": 57.21, "y": 91.99, "w": 38.52, "h": 2.44}], [], [], [{"u": "https://notebooklm.google.com/notebook/3af86e6a-11f8-4cc4-96a1-91c915aee17e?artifactId=d9259cdc-f5f4-42f6-b410-b93160d1dbd9", "x": 2.6, "y": 87.96, "w": 76.57, "h": 3.11}, {"u": "https://notebooklm.google.com/notebook/3af86e6a-11f8-4cc4-96a1-91c915aee17e?artifactId=d9259cdc-f5f4-42f6-b410-b93160d1dbd9", "x": 2.6, "y": 91.07, "w": 39.6, "h": 3.11}], [], [], [], [], [], [], [], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/singing-bowl/", "x": 31.57, "y": 88.29, "w": 43.34, "h": 4.0}], [], [{"u": "http://www.youtube.com/watch?v=9OaGn_K4k5U", "x": 1.67, "y": 15.69, "w": 96.61, "h": 72.45}, {"u": "https://youtu.be/9OaGn_K4k5U?si=hZVYyUeYknNCbInN", "x": 2.6, "y": 91.62, "w": 49.2, "h": 3.11}], [], [], [], [], [], [], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/charter-cafe/?r=MY1211", "x": 58.18, "y": 91.99, "w": 37.55, "h": 2.44}], [], [{"u": "https://gtyulin-htmlvault.web.app/takeaway/?r=HC1125", "x": 28.07, "y": 88.29, "w": 49.53, "h": 3.56}], [], [], [], [], [{"u": "https://gtyulin-htmlvault.web.app/perma-note/?r=MY1211", "x": 58.49, "y": 91.99, "w": 37.24, "h": 2.44}], [], [{"u": "https://gtyulin-htmlvault.web.app/emotion-regulation/?r=NTP1109", "x": 13.42, "y": 91.63, "w": 73.17, "h": 3.44}], [{"u": "https://gtyulin-htmlvault.web.app/emotion-regulation/sort.html?r=NTP1109", "x": 8.43, "y": 91.63, "w": 83.13, "h": 3.44}]], CH = [[1, "開場"], [5, "什麼是 SEL"], [28, "為何要推動 SEL"], [44, "SEL 所學何事"], [46, "自我覺察"], [75, "自我管理"], [125, "社會覺察"], [137, "人際關係"], [149, "負責任的決定"], [159, "總結：Takeaway"], [160, "補充：PERMA"], [165, "補充：情緒調節方法"]], TXT = ["社會情緒學習融入教學 ／ 國立臺灣師範大學 教育心理與輔導學系 ／ 張雨霖 副教授 2026.12.15 ／ 東北師大本科師範生培訓", "張雨霖個人簡介 ／ 學歷： 臺師大心輔系教育心理學組 博士 臺師大創造力發展在職碩士專班 臺師大心輔系 學士 ／ 現職： 台師大心輔系副教授 中華創造學會理事長 國教院社會情緒學習研究室種子教師培訓子計畫協同主持人 ／ 學術專長： 教育心理學 創造力心理學（創造力發展與評量） 幽默心理學 綜合活動教學與評量 ／ 經歷： 臺北市龍門國中輔導教師兼任資料組長 臺北市內湖國中輔導教師兼任輔導組長 新竹縣中正國中代理教師", "今日簡報 ／ 互動式簡報（網頁） gtyulin.github.io/nenu1215-sel ／ 下載 PDF 建議在臺灣先下載保存", "今日學員入口 ／ 用手機掃 QR code，今天所有互動活動都在這一頁 掃一次就好，頁面不用關，往下捲就看得到新活動 gtyulin-htmlvault.web.app/hub/?r=NENU1215", "什麼是SEL社會情緒學習 ／ Social and Emotional Learning", "什麼是SEL社會情緒學習 ／ Sleeping Eating Laughing ／ Social and Emotional Learning", "", "", "", "什麼是SEL社會情緒學習 ／ Social and Emotional Learning", "社會情緒學習", "社會情緒教育的起源", "社會情緒教育的起源 ／ 高爾曼博士於𝟏𝟗𝟗𝟓年出版「𝐄𝐐：決定一生幸福與成就的永恆力量」（𝐄𝐦𝐨𝐭𝐢𝐨𝐧𝐚𝐥 𝐈𝐧𝐭𝐞𝐥𝐥𝐢𝐠𝐞𝐧𝐜𝐞: 𝐖𝐡𝐲 𝐈𝐭 𝐂𝐚𝐧 𝐌𝐚𝐭𝐭𝐞𝐫 𝐌𝐨𝐫𝐞 𝐓𝐡𝐚𝐧 𝐈𝐐）一書後掀起了一股研究𝐄𝐐的風潮，漸漸地𝐄𝐐變為除了𝐈𝐐以外大家所重視的能力之一。 https://www.facebook.com/share/p/17CD2TXANP/", "CASEL (Collaborative for Academic, Social, and Emotional Learning) ／ 社會情緒教育的起源 ／ 𝐂𝐀𝐒𝐄𝐋（學業、社會與情緒學習協會）旨在推廣社會與情緒學習，進而促進學生的學習福祉。在𝐂𝐀𝐒𝐄𝐋的創始之初，他們針對當時美國青少年普遍的困擾（例如：濫用藥物、暴力、心理健康……等）進行分析與研究，嘗試在眾多有效的預防方案中尋找有效的元素。他們發現所有有效的預防方案中包含了兩個要素。 以情緒為基礎，促進社會與情緒技能的直接性教學 支持學生社會與情緒發展的正向環境因子 ─ 安全且有支持感的學習環境。 https://www.facebook.com/share/p/17CD2TXANP/", "社會情緒教育的起源", "1994 CASEL (Collaborative for Academic, Social, and Emotional Learning) 1997 Promoting social and emotional learning guidelines for educators (Elias, 1997) 2003 UNESCO推動全球SEL的十大實施原則 2007,歐洲成立ENSEC（European Network for. Social and Emotional Competence) 2016 OECD 向全球推廣SEL的重要性 2013, 2015, 2021 SEL program evaluation 2015 Handbook of Social Emotional Learning 美國多數州已經訂定SEL的課程基準或標準。 新加坡、澳洲、芬蘭等國已經將SEL納入課綱 ／ 各國推動社會情緒教育", "", "社會情緒學習 （social and emotional learning, SEL） ／ 資料出處：整理自CASEL. What Is the CASEL Framework? https://casel.org/fundamentals-of-sel/what-is-the-casel-framework", "UNESCO MGIEP 的社會情緒學習 ／ EMC²：同理、正念、慈悲、批判探究 ／ 來源：UNESCO MGIEP，LIBRE / EMC² 架構｜中文摘要", "SEE Learning｜個人與社會領域 ／ 社會、情緒與倫理學習｜Emory University ／ 來源：Emory University（2019），The SEE Learning Companion，pp. 26–27｜中文摘要", "SEE Learning｜系統領域 ／ 社會、情緒與倫理學習｜Emory University ／ 來源：Emory University（2019），The SEE Learning Companion，p. 27｜中文摘要", "OECD 社會與情緒技能 ／ Social and Emotional Skills｜五大面向、十五項技能 ／ 另列補充指標：自我效能、成就動機。 ／ 來源：OECD（2024），Figure 1；OECD（2019），技能定義｜中文摘要", "社會情緒學習主要核心概念與內涵（臺師大 SEED 中心版） ／ 整理自李佳宸、陳學志、吳怡萱、張雨霖、蔡孟寧與陳姵臻（2025，頁 77–80）。", "社會情緒學習", "社會情緒學習 （social and emotional learning, SEL） ／ https://schoolguide.casel.org/what-is-sel/what-is-sel/", "利社會教室模型（The Prosocial Classroom Model） ／ 修改自 Jennings, P. A., & Greenberg, M. T. (2009). The prosocial classroom: Teacher social and emotional competence in relation to student and classroom outcomes. Review of Educational Research, 79(1), 491–525. https://doi.org/10.3102/0034654308325693", "社會情緒學習 ／ 社會情緒能力/素養 （social emotional competence, SEC） ／ 師生共學 親子共學 親師共學", "為何要推動SEL", "", "學生數學數一數二，但是...", "某甲：我教我的小孩在學校都是數一數二的！ 某乙：我教我的小孩，在家也都是數一數二的！ 某乙：通常他數到三之前就會乖了", "某甲：我教我的小孩在學校都是數一數二的！ 某乙：我教我的小孩，在家也都是數一數二的！ 某乙：通常他數到三之前就會乖了", "", "全國高中以下學校教職員工自傷自殺通報、死亡人數", "預防勝於治療", "", "Social Return on Investment (SROI)", "師生的幸福是 教育的終極目標", "OECD：邁向2030年的教育架構 ／ 資料來源： http://www.oecd.org/education/2030/oecd-education-2030-position-paper.pdf ／ 知識 ／ 技能 ／ 態度與價值 ／ 素養 ／ 正規 跨學科 知識論 程序 ／ 認知/後設 社會情緒 身體實作 ／ 個人 地方 社會 全球 ／ 幸福感 ／ 學校 ／ 社區 ／ 家庭", "大部份的人可以決定自己有多快樂—林肯 ／ 大部份的人可以決定自己有多快樂—林肯", "", "幸福有賴後天的學習", "哭泣天生就會，快樂卻得經營 不快樂是本能，能快樂是本事 ／ 正負向情緒的不對等：人類先天有「負向偏好(negativity bias)」與「享樂適應(hedonic adaptation)」。 不需帶我去悲傷憤怒，我自己可以找到路。", "SEL所學何事？", "", "SEL五大核心能力體驗活動 ／ 自我覺察：情緒覺察與辨識", "", "", "", "RULER：情緒智力的五項技能 ／ 耶魯大學情緒智力中心（Marc Brackett 等）發展的全校取向 SEL 方法 ／ R ／ 辨識 Recognizing 辨識自己與他人的情緒 ／ U ／ 理解 Understanding 理解情緒的成因與後果 ／ L ／ 命名 Labeling 用細緻的詞彙為情緒命名 ／ E ／ 表達 Expressing 依情境與對象，恰當地表達情緒 ／ R ／ 調節 Regulating 用有幫助的策略調節情緒 ／ 覺察 ／ 運用 ／ 資料來源：Yale Center for Emotional Intelligence, rulerapproach.org；Brackett (2019). Permission to Feel（中譯《讓感受自由》）。", "RULER：情緒智力的五項技能 ／ 耶魯大學情緒智力中心（Marc Brackett 等）發展的全校取向 SEL 方法 ／ R ／ 辨識 Recognizing 辨識自己與他人的情緒 ／ U ／ 理解 Understanding 理解情緒的成因與後果 ／ L ／ 命名 Labeling 用細緻的詞彙為情緒命名 ／ E ／ 表達 Expressing 依情境與對象，恰當地表達情緒 ／ R ／ 調節 Regulating 用有幫助的策略調節情緒 ／ 覺察 ／ 運用 ／ 資料來源：Yale Center for Emotional Intelligence, rulerapproach.org；Brackett (2019). Permission to Feel（中譯《讓感受自由》）。", "Nesse, R. M. (1990). Evolutionary explanations of emotions. Human nature, 1(3), 261-289. Fredrickson, B. L. (1998). What good are positive emotions?. Review of general psychology, 2(3), 300-319. Gilbert, P. (2009). The compassionate mind. London: Constable. LeDoux, J. (2012). Rethinking the emotional brain. Neuron, 73(4), 653–676. Gilbert, P. (2014). The origins and nature of compassion focused therapy. British journal of clinical psychology, 53(1), 6-41. Porges, S. W. (2011). The Polyvagal Theory: Neurophysiological foundations of emotions, attachment, communication, and self-regulation. WW Norton & Company. ／ LeDoux（2012） Nesse（1990） ／ Porges（2011） ／ Gilbert（2009, 2014） ／ Fredrickson（1998） ／ Porges（2011）", "", "", "情緒與認知 相互影響", "", "", "", "https://www.threads.net/@little.fulfillment.project/post/DCg_MQBTim1 ／ Marc A. Brackett ／ 儀表", "互動活動 ／ 情緒猜猜樂：田字格（兩兩互動版） ／ ① 選一個今天早上出門的情緒詞 ② 寫下田字格四格線索：身體、動作、引發事件、想法 ③ 送出後拿到自己的配對碼，和身旁夥伴互相輸入對方的配對碼 ④ 猜猜夥伴今天早上是什麼情緒，當面揭曉 ⑤ 回他一句「知音」或「貴人」 ／ 網址：gtyulin-htmlvault.web.app/emotion-tian/?r=NENU1215&mode=pair", "", "", "今天早上出門的情緒 ／ （情緒詞）", "A ／ B ／ 謝謝你那麼瞭解我的心情，真是我的知音！ 謝謝你讓我知道心情的不同面向，真是我的貴人！", "A ／ B ／ 謝謝你那麼瞭解我的心情，真是我的知音！ 謝謝你讓我知道心情的不同面向，真是我的貴人！", "情緒定位 ／ 我現在感到 ／ 情緒名稱", "情緒定位 ／ 我現在感到 ／ 情緒名稱 ／ 情境2 ／ 情境1 ／ Why？ ／ 情境3 ／ 情境4 ／ 情境5 ／ Why？ ／ Why？ ／ Why？", "情緒定位 ／ 我現在感到 ／ 情緒名稱 ／ 情境2 ／ 情境1 ／ Why？ ／ 情境3 ／ 情境4 ／ 情境5 ／ Why？ ／ Why？ ／ Why？ ／ 情緒資料庫", "", "Barrett, L. F. (2004). Feelings or words? Understanding the content in self-report ratings of experienced emotion. Journal of Personality and Social Psychology, 87(2), 266–281. https://doi.org/10.1037/0022-3514.87.2.266 ／ 情緒粒度 （Emotional granularity）", "", "如何練習情緒覺察？", "", "互動活動 ／ 心情量尺打卡 ／ ① 掃 QR code 或點網址 ② 評現在的愉悅度、能量（1–5） ③ 選一個最貼近的情緒詞（也可以自己寫） ④ 勾選你是從哪些線索察覺到的 ⑤ 可「加入主畫面」，之後隨時打卡；全場統計出現在講者畫面 ／ 網址：gtyulin-htmlvault.web.app/mood-meter/?r=NENU1215", "SEL五大核心能力體驗活動 ／ 自我管理", "情緒調節是回應情緒需求", "", "", "互動活動 ／ 心情背後的需要：互相同理 ／ ① 輸入代號加入 ② 寫下今天的心情，AI 提示背後可能的需要，按完成 ③ 講者分派：系統隨機分給你一位別人的心情 ④ 看完他的心情與需要，寫一句同理的話給他（可錄音） ⑤ 你也會收到別人寫給你的話，替它給 1–3 顆 ❤️ ／ 網址：gtyulin-htmlvault.web.app/need-match/?r=NENU1215&mode=rand", "情緒的核心主題、內在需求與表達方式 ／ https://chatgpt.com/share/690bd2fe-451c-8011-b288-4e76ea994d51", "情緒的核心主題、內在需求與表達方式 ／ https://chatgpt.com/share/690bd2fe-451c-8011-b288-4e76ea994d51", "人的基本需求", "情緒表達，其實表達的是...", "情緒表達，其實表達的是... ／ 需求", "自我調節", "5-4-3-2-1著陸技巧 (5-4-3-2-1 Grouding Technique) ／ 一種幫助你回到當下，避免負面思考和焦慮的練習。 透過感官感知周圍的事物，有助於找回對環境的控制感，並平復情緒。 你可以在任何地方進行這個練習，例如在家裡、學校、車裡或人群中。 這個練習可以坐著、站著或躺著進行。", "5-4-3-2-1 ／ 首先，深呼吸，從鼻子吸氣，從嘴巴呼氣。 觀察你周圍的環境，找出五件你可以看見的東西。 接著，列出4件你可以觸摸的東西。 然後，聆聽三種你可以聽到的聲音。 接下來，嘗試找到兩種你可以聞到的氣味。 最後，列出一種你感受到的情緒。", "5-4-3-2-1 ／ 首先，深呼吸，從鼻子吸氣，從嘴巴呼氣。 觀察你周圍的環境，找出五件你可以看見的東西。 接著，列出4件你可以觸摸的東西。 然後，聆聽三種你可以聽到的聲音。 接下來，嘗試找到兩種你可以聞到的氣味。 最後，列出一種你感受到的情緒。", "5-4-3-2-1著陸技巧 (5-4-3-2-1 Grouding Technique) ／ https://youtu.be/sXPWTpZ8frM?si=N1U0lQd14h4sKMVo", "RELAX AND BREATHE: Do Nothing for 10 Minutes", "Breathe with the Shapes", "Deep Breathing with Shapes - Coping Skills for Kids", "", "情緒是動態歷程", "", "情境 ／ 注意 ／ 評估與評價 ／ 反應 ／ Gross（1989）的情緒調節歷程 ／ 情緒辨識/覺察是 情緒調節的第一步", "轉念：認知重評", "", "", "可惡 ／ 可是 ／ 那麼 ／ ____事情都發生了 ／ ____事件 ／ 重新詮釋/改進做法 ／ 可可那四姊妹 ／ 可能 ／ 同理/暫時化/特殊化/向下比較", "", "", "互動活動 ／ 可可三兄弟：轉念練習 ／ ① 掃 QR code 或點網址 ② 想一件最近讓你心情起伏的事，跟 AI 說說看 ③ AI 陪你走四步：可惡 → 可是 → 可能 → 那麼 ④ 用「可能……」換個角度（可點可可那四姊妹提示），用「那麼」想一個行動 ⑤ 匿名，不留存對話；只開放到今天 23:59 ／ 網址：gtyulin-htmlvault.web.app/emotion-ninegrid/coach-nenu1215.html?p=kk3&r=NENU1215", "https://counseling.sa.ntnu.edu.tw/正念的日常正念生活的七個態度/", "自我慈悲 （Self-Compassion） ／ 善待自己 (Self-Kindness)： 停止自我苛責與懲罰，在感到痛苦時像照顧好朋友一樣安撫自己。 共通人性 (Common Humanity)： 體認到脆弱、犯錯與受苦是全人類共同的經驗，減少孤立感，明白自己並不孤單。 正念覺察當下 (Mindfulness)： 如實客觀地覺察當下的負面情緒與身體感受，不壓抑也不過度放大，穩定地與自己同在。", "從情緒調節方法 到情緒調節策略", "", "情境 ／ 注意 ／ 評估與評價 ／ 反應 ／ Gross（1989）的情緒調節歷程 ／ 計畫 預備 健身營養 作息 人際關係 感恩 自我慈悲 修養品格 學習成長 ／ 迴避情境 轉移焦點 正念專注 成長型思考 ／ 情緒覺察 需求覺察 呼吸、身體姿態調整 認知重評（轉念） ／ 轉移注意 擴展經驗 人際支持 學習成長 專業支持", "事件前預防 / 事件當下控制 / 事後調節 用多會出事 / 太多要控制 / 多多益善 靠外物環境 / 靠自己內控 消耗心力健康 / 身心成長 ／ 各種情緒調適方法要考量的有？", "", "", "", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "壓力調適", "SEL五大核心能力體驗活動 ／ 社會覺察", "社會覺察：人際地雷", "人際關係 ／ 我的界線/地雷", "人際關係 ／ 我的界線/地雷 ／ 列舉常見引發爭執的事情 組員挑選在意與否的標示（O X）握在手中 猜測有多少人會在意（看誰猜得最準） 揭曉在意情形，並說明為何在意", "", "", "互動活動 ／ 我的人際地雷 ／ ① 輸入組別，加入小組 ② 講者翻出一張情境卡（師範生常見的人際情境） ③ 這件事發生在你身上，你會在意（X）還是不在意（O）？ ④ 猜猜看：包含你自己，這組有幾人選 X ⑤ 揭曉在意的情形，說說為什麼在意 ／ 網址：gtyulin-htmlvault.web.app/my-boundary/?r=NENU1215", "社會覺察：感恩", "感恩 因為感知到某人對自己付出而產生被關懷的正向情緒，而想要感謝及回報的意圖。", "https://notebooklm.google.com/notebook/3af86e6a-11f8-4cc4-96a1-91c915aee17e?artifactId=d9259cdc-f5f4-42f6-b410-b93160d1dbd9 ／ 感恩的益處", "他人額外重大的付出、 他人平常義務之付出、 日常生活的美好事物、小確幸、好笑 自己身體心理 逆境或他人之傷害 受益自己的對象 ／ 值得感謝的對象", "知恩：察覺注意 感恩：感受幸福 謝恩：表達感謝 報恩：回報付出(直接報恩、行為改變、傳遞恩惠) HOW TO 感恩日記、感恩卡、感恩信、感恩行動 ／ 感恩的表現", "SEL五大核心能力體驗活動 ／ 人際關係", "人際關係技巧：非暴力溝通", "非暴力溝通", "非暴力溝通（NVC）是什麼 ／ • 由 Marshall Rosenberg 提出（Rosenberg, 2015） • 核心不是「說話要客氣」 • 而是把對話從評斷與指責，拉回到 事實、感受、需要、請求 ／ 誠實表達自己 ／ 帶著同理聆聽對方", "非暴力溝通的起點：意圖 ／ 資料來源：教育電臺《SEL解憂會客室》EP18〈非暴力溝通〉，來賓：簡菲莉校長 ／ 「我們的意圖是期待跟對方連結， 而不是爭一個輸贏。」 連結的對象也包括自己：我們常常跟自己斷了線。 ／ 二分法 → 控制模式（power over） 誰對誰錯、誰輸誰贏、誰該被讚美、誰該被懲罰，急著立刻分出結果。 賦能模式（power with） 讓衝突雙方各自的需要被看見、互相被看見。 只要有一方願意，就從那一方先開始。 ／ 「在對的跟錯的草原中間，有一塊地方不要談對錯。」 （意象出自魯米的詩，Rosenberg 常引用；power over／with 一詞源自 M. P. Follett）", "四個要素，各有一個「容易混淆的對手」 ／ 資料來源：教育電臺《SEL解憂會客室》EP18〈非暴力溝通〉，來賓：簡菲莉校長 ／ 三個關鍵：自我同理 → 同理他人 → 誠實表達 ／ 觀察 ／ ≠ ／ 評論 ／ 「你永遠不知道要收拾房間」——加了「永遠、總是、從來」就是評論；孩子會回「我上禮拜有整理啊」 ／ 感受 ／ ≠ ／ 想法 ／ 「我現在很生氣」是感受；「我怎麼會養出這種小孩」是想法——腦補了好多，劇情超展開 ／ 需要 ／ ≠ ／ 策略 ／ 媽媽的需要是「負責任」，孩子的需要是「放鬆、休息」；「我數到三，手機收起來」是策略 ／ 請求 ／ ≠ ／ 要求 ／ 要求：你不照我說的做，我會生氣。請求：你拒絕我，我願意跟你繼續協商 ／ 四要素架構出自 Rosenberg《非暴力溝通》", "溝通之前", "開口之前：停！看！走！ ／ 停 ／ 心裡先喊「停！」，中斷自動反應 ／ 看 ／ 我現在是什麼情緒？身體有什麼反應？ ／ 走 ／ 選擇回應：深呼吸、換個說法、暫時離開，或平靜溝通 ／ 演練：三人一組（情境演員／反應者／觀察員），約 15 分鐘", "互動活動 ／ 「停」的體驗：頌缽 ／ 網址：gtyulin-htmlvault.web.app/singing-bowl/ ／ 點一下敲缽，或沿缽緣慢慢畫圈讓它唱 （記得打開手機聲音）", "同理傾聽：接收對方的四要素 ／ • 聽見對方話語背後的觀察、感受、需要、請求 • 先猜對方的感受與需要 • 用「疑問句」確認，而不是下結論 ／ 對方的情緒被接住之前，說明通常聽不進去", "向小妹妹學情緒表達與溝通 ／ https://youtu.be/9OaGn_K4k5U?si=hZVYyUeYknNCbInN", "仔細看，小妹妹用了哪些溝通的方法 ／ 承認（調節）自己的感受 表達自己的感受（傷心、生氣） 關心（同理）對方 重新解釋情境：個別化、暫時化（今年…明年..） 轉移注意力到其他有興（樂）趣的事情 提出建設性的協商", "SEL五大核心能力體驗活動 ／ 負責任的決定", "", "", "", "情緒公約 Charter ／ RULER 核心工具 1／4 ｜ 全校系統性取向：從教職員開始，再到班級 ／ 全體共同訂定的約定：先談「我們想要有什麼感受」，再談能帶來這些感受的行為。 ／ 做法：三個問題 1 在這個班，我們希望彼此有什麼感受？（被尊重、安心、有歸屬……） 2 哪些具體行為能帶來這些感受？ 3 出現不舒服的感受或衝突時，我們約定怎麼處理？ ／ 高中班級可以這樣做 ▪ 開學班會用世界咖啡館分桌討論三個問題 ▪ AI 把各桌紀錄整理成公約草案，全班逐條修訂、表決、簽名張貼 ▪ 段考後、衝突後回頭檢視：我們有做到嗎？要修改哪一條？ ／ 資料來源：rulerapproach.org；Brackett & Rivers (2014)；Brackett (2019)。「高中班級可以這樣做」為講者依原理之轉化。", "", "", "", "互動活動 ／ 情緒公約・世界咖啡館 ／ ① 4 人一組，共三輪；輸入代號、選角色（桌長／組員） ② 每輪輸入組別配對，先簡短寫下意見 ③ 現場輪流分享：桌長逐一錄音（每人 1–2 分鐘），自動轉文字 ④ 投「最欣賞」「最有啟發」 ⑤ AI 歸納大家的公約，原始發言都保留 ／ 網址：gtyulin-htmlvault.web.app/charter-cafe/?r=NENU1215", "SEL 不是「多出來的工作」， 而是讓工作更順暢、更省力的工具 ／ 學生回校接得住 ／ 學校合作更順 ／ 第一線大人更有韌性", "互動活動 ／ 今日 Takeaway ／ ① 今天哪些內容最有感？ ② 為什麼？回到學校想怎麼用？ ③ 寫下來（也可以截圖、錄音） ④ 送出後貼上卡片牆 署名可留空；想收到今天的整理，可留 email（選填） ／ 網址：gtyulin-htmlvault.web.app/takeaway/?r=NENU1215", "SEL所學何事？", "你最近PERMA了嗎？ ／ SEL所學何事？", "你最近PERMA了嗎？ ／ 分享一件你最近一個月覺得感恩的事情 分享一件你最近一個月全心投入而且覺得很充實的事情 分享一件你最近一個月發生讓你感受到愛、支持與連結的人際互動時刻 分享一件你最近一個月所做，讓你覺得生活有價值，找到歸屬感，並為比自身更宏大目標而努力的事情 分享一件你最近一個月所做，達成自己設定目標的事情", "", "補充活動 ／ 你最近 PERMA 了嗎？我的 PERMA 記事 ／ ① 從 P 正向情緒、E 投入、R 人際關係、M 意義、A 成就選一類 ② 寫下（或用說的）最近一個月的一件事 ③ AI 畫成一張「我的 PERMA 記事」 ④ 可以匿名貼到大家的公布欄（依 PERMA 分類） ／ 網址：gtyulin-htmlvault.web.app/perma-note/?r=NENU1215", "情緒調節方法分享", "情緒調節方法分享 ／ https://gtyulin-htmlvault.web.app/emotion-regulation/?r=NENU1215", "情緒調節方法分享 ／ https://gtyulin-htmlvault.web.app/emotion-regulation/sort.html?r=NENU1215"];
+const ACT = [[59, 63, "tian", "自己練習：情緒田字格"], [72, 74, "mood", "自己練習：心情量尺打卡"], [76, 84, "need", "自己練習：心情背後的需要"], [86, 93, "ground", "自己練習：5-4-3-2-1 著陸"], [97, 103, "kk3", "自己練習：可可三兄弟轉念"], [106, 124, "regul", "自己練習：我的情緒調節方法"], [126, 131, "bound", "自己練習：我的人際地雷"], [138, 148, "nvc", "自己練習：停！看！走！"], [150, 157, "charter", "自己練習：情緒公約三問"], [159, 159, "take", "自己練習：我的 Takeaway"], [160, 164, "perma", "自己練習：我的 PERMA 記事"], [165, 167, "regul", "自己練習：我的情緒調節方法"]];   // [起, 迄, 練習 id, 按鈕文字]
+const src = i => `s/p-${String(i).padStart(3, "0")}.jpg`;
+let cur = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
+const img = $("#img"), slide = $("#slide");
+const cache = {};
+function pre(i) { if (i >= 1 && i <= N && !cache[i]) { cache[i] = new Image(); cache[i].src = src(i); } }
+function go(i) {
+  cur = Math.min(N, Math.max(1, i));
+  img.src = src(cur); img.alt = TXT[cur - 1] || `第 ${cur} 頁`;
+  slide.querySelectorAll("a.hot").forEach(a => a.remove());
+  for (const l of LINKS[cur - 1] || []) {
+    const a = document.createElement("a"); a.className = "hot"; a.href = l.u; a.target = "_blank"; a.rel = "noopener"; a.title = l.u;
+    Object.assign(a.style, { left: l.x + "%", top: l.y + "%", width: l.w + "%", height: l.h + "%" });
+    a.onclick = e => e.stopPropagation(); slide.appendChild(a);
+  }
+  $("#num").textContent = `${cur} / ${N}`;
+  $("#prog").style.width = (cur / N * 100) + "%";
+  const ac = ACT.find(a => cur >= a[0] && cur <= a[1]);
+  const ab = $("#act"); ab.hidden = !ac; if (ac) { ab.textContent = "✎ " + ac[3]; ab.dataset.t = ac[2]; }
+  history.replaceState(null, "", "#" + cur);
+  [cur + 1, cur + 2, cur - 1].forEach(pre);
+}
+const open = id => { document.querySelectorAll(".ov").forEach(o => o.classList.toggle("open", o.id === id)); };
+const closeAll = () => open("");
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeAll);
+$("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
+$("#bTools").onclick = () => open("ovTools");
+$("#act").onclick = () => { open("ovTools"); const d = document.getElementById("t_" + $("#act").dataset.t); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 50); } };
+$("#bFs").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+$("#bToc").onclick = () => {
+  if (!$("#thumbs").children.length) {
+    const starts = Object.fromEntries(CH);
+    let h = "";
+    for (let i = 1; i <= N; i++) { if (starts[i]) h += `<div class="chh">${esc(starts[i])}</div>`; h += `<button data-i="${i}"><img loading="lazy" src="${src(i)}" alt="">P${i}</button>`; }
+    $("#thumbs").innerHTML = h;
+    $("#thumbs").querySelectorAll("button").forEach(b => b.onclick = () => { go(+b.dataset.i); closeAll(); });
+  }
+  $("#thumbs").querySelectorAll("button").forEach(b => b.classList.toggle("cur", +b.dataset.i === cur));
+  open("ovToc"); const c = $("#thumbs .cur"); if (c) c.scrollIntoView({ block: "center" });
+};
+document.addEventListener("keydown", e => {
+  if (document.querySelector(".ov.open")) { if (e.key === "Escape") closeAll(); return; }
+  if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (["ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "Home") go(1); else if (e.key === "End") go(N);
+  else if (e.key === "f" || e.key === "F") $("#bFs").click();
+});
+// 點畫面左側＝上一頁、右側＝下一頁；手機左右滑
+slide.addEventListener("click", e => { const r = slide.getBoundingClientRect(); go(e.clientX - r.left < r.width / 3 ? cur - 1 : cur + 1); });
+let sx = null, sy = null;
+$("#stage").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+$("#stage").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? cur + 1 : cur - 1); sx = null; });
+window.addEventListener("hashchange", () => { const i = parseInt(location.hash.slice(1)); if (i && i !== cur) go(i); });
+go(cur);
 </script>
 </body>
 </html>

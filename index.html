@@ -382,7 +382,7 @@ function mood(tb, t) {
   tb.innerHTML = `<p class="intro">隨時都可以打卡：先評愉悅度與能量，再選一個最貼近的情緒詞，最後想想你是從哪些線索察覺到的。可以用瀏覽器的「加入主畫面」放到手機桌面。</p>
    <label class="f">愉悅度：現在有多愉快？</label><div class="scale" id="mP">${[1,2,3,4,5].map(i => `<button class="chip" data-v="${i}">${i} ${P[i]}</button>`).join("")}</div>
    <label class="f">能量：現在有多少能量？</label><div class="scale" id="mE">${[1,2,3,4,5].map(i => `<button class="chip" data-v="${i}">${i} ${E[i]}</button>`).join("")}</div>
-   <label class="f">選一個最貼近的情緒詞（框起來的是建議區）</label><div class="grid10" id="mG"></div>
+   <label class="f">選一個最貼近的情緒詞（先評好上面兩題，顏色較深的是建議區）</label><div class="grid10" id="mG"></div>
    <input type="text" id="mOwn" list="wl" placeholder="或自己寫一個情緒詞" style="margin-top:6px">
    <label class="f">我是從哪些線索察覺到的？</label><div class="chips" id="mC">${CUES.map(c => `<button class="chip">${c}</button>`).join("")}</div>
    <div style="margin-top:12px"><button class="btn" id="mS">打卡</button><span class="saved"></span></div><div class="recs"></div>`;

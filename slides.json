@@ -1,6 +1,7 @@
 [
 {
 "n": 1,
+"ch": "開場",
 "skip": false,
 "card": "",
 "title": "社會情緒學習融入教學",
@@ -10,6 +11,7 @@
 },
 {
 "n": 2,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "張雨霖個人簡介",
@@ -19,6 +21,7 @@
 },
 {
 "n": 3,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "今日簡報",
@@ -28,6 +31,7 @@
 },
 {
 "n": 4,
+"ch": "",
 "skip": false,
 "card": "pdf",
 "title": "今日學員入口",
@@ -37,6 +41,7 @@
 },
 {
 "n": 5,
+"ch": "什麼是 SEL",
 "skip": false,
 "card": "site",
 "title": "什麼是SEL社會情緒學習",
@@ -46,6 +51,7 @@
 },
 {
 "n": 6,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "什麼是SEL社會情緒學習",
@@ -55,6 +61,7 @@
 },
 {
 "n": 7,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -64,6 +71,7 @@
 },
 {
 "n": 8,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -73,6 +81,7 @@
 },
 {
 "n": 9,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -82,6 +91,7 @@
 },
 {
 "n": 10,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "什麼是SEL社會情緒學習",
@@ -91,6 +101,7 @@
 },
 {
 "n": 11,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒學習",
@@ -100,6 +111,7 @@
 },
 {
 "n": 12,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒教育的起源",
@@ -109,6 +121,7 @@
 },
 {
 "n": 13,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒教育的起源",
@@ -120,6 +133,7 @@
 },
 {
 "n": 14,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "CASEL (Collaborative for Academic, Socia",
@@ -131,6 +145,7 @@
 },
 {
 "n": 15,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒教育的起源",
@@ -140,6 +155,7 @@
 },
 {
 "n": 16,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "1994 CASEL (Collaborative for Academic, ",
@@ -149,6 +165,7 @@
 },
 {
 "n": 17,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -158,6 +175,7 @@
 },
 {
 "n": 18,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒學習 （social and emotional learning, S",
@@ -169,6 +187,7 @@
 },
 {
 "n": 19,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "UNESCO MGIEP 的社會情緒學習",
@@ -178,6 +197,7 @@
 },
 {
 "n": 20,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "SEE Learning｜個人與社會領域",
@@ -187,6 +207,7 @@
 },
 {
 "n": 21,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "SEE Learning｜系統領域",
@@ -196,6 +217,7 @@
 },
 {
 "n": 22,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "OECD 社會與情緒技能",
@@ -205,6 +227,7 @@
 },
 {
 "n": 23,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒學習主要核心概念與內涵（臺師大 SEED 中心版）",
@@ -216,6 +239,7 @@
 },
 {
 "n": 24,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒學習",
@@ -225,6 +249,7 @@
 },
 {
 "n": 25,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒學習 （social and emotional learning, S",
@@ -236,6 +261,7 @@
 },
 {
 "n": 26,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "利社會教室模型（The Prosocial Classroom Model）",
@@ -247,6 +273,7 @@
 },
 {
 "n": 27,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會情緒學習",
@@ -256,6 +283,7 @@
 },
 {
 "n": 28,
+"ch": "為何要推動 SEL",
 "skip": false,
 "card": "",
 "title": "為何要推動SEL",
@@ -265,6 +293,7 @@
 },
 {
 "n": 29,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -274,6 +303,7 @@
 },
 {
 "n": 30,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "學生數學數一數二，但是...",
@@ -283,6 +313,7 @@
 },
 {
 "n": 31,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "某甲：我教我的小孩在學校都是數一數二的！ 某乙：我教我的小孩，在家也都是數一數二",
@@ -292,6 +323,7 @@
 },
 {
 "n": 32,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "某甲：我教我的小孩在學校都是數一數二的！ 某乙：我教我的小孩，在家也都是數一數二",
@@ -301,6 +333,7 @@
 },
 {
 "n": 33,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -310,6 +343,7 @@
 },
 {
 "n": 34,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "全國高中以下學校教職員工自傷自殺通報、死亡人數",
@@ -319,6 +353,7 @@
 },
 {
 "n": 35,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "預防勝於治療",
@@ -328,6 +363,7 @@
 },
 {
 "n": 36,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -337,6 +373,7 @@
 },
 {
 "n": 37,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "Social Return on Investment (SROI)",
@@ -346,6 +383,7 @@
 },
 {
 "n": 38,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "師生的幸福是 教育的終極目標",
@@ -355,6 +393,7 @@
 },
 {
 "n": 39,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "OECD：邁向2030年的教育架構",
@@ -366,6 +405,7 @@
 },
 {
 "n": 40,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "大部份的人可以決定自己有多快樂—林肯",
@@ -375,6 +415,7 @@
 },
 {
 "n": 41,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -384,6 +425,7 @@
 },
 {
 "n": 42,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "幸福有賴後天的學習",
@@ -393,6 +435,7 @@
 },
 {
 "n": 43,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "哭泣天生就會，快樂卻得經營 不快樂是本能，能快樂是本事",
@@ -402,6 +445,7 @@
 },
 {
 "n": 44,
+"ch": "SEL 所學何事",
 "skip": false,
 "card": "",
 "title": "SEL所學何事？",
@@ -411,6 +455,7 @@
 },
 {
 "n": 45,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -420,6 +465,7 @@
 },
 {
 "n": 46,
+"ch": "自我覺察",
 "skip": false,
 "card": "",
 "title": "SEL五大核心能力體驗活動",
@@ -429,6 +475,7 @@
 },
 {
 "n": 47,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -438,6 +485,7 @@
 },
 {
 "n": 48,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -447,6 +495,7 @@
 },
 {
 "n": 49,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -456,6 +505,7 @@
 },
 {
 "n": 50,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "RULER：情緒智力的五項技能",
@@ -465,6 +515,7 @@
 },
 {
 "n": 51,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "RULER：情緒智力的五項技能",
@@ -474,6 +525,7 @@
 },
 {
 "n": 52,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "Nesse, R. M. (1990). Evolutionary explan",
@@ -483,6 +535,7 @@
 },
 {
 "n": 53,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -492,6 +545,7 @@
 },
 {
 "n": 54,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -501,6 +555,7 @@
 },
 {
 "n": 55,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒與認知 相互影響",
@@ -510,6 +565,7 @@
 },
 {
 "n": 56,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -519,6 +575,7 @@
 },
 {
 "n": 57,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -528,6 +585,7 @@
 },
 {
 "n": 58,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -537,6 +595,7 @@
 },
 {
 "n": 59,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "https://www.threads.net/@little.fulfillm",
@@ -549,6 +608,7 @@
 },
 {
 "n": 60,
+"ch": "",
 "skip": false,
 "card": "tian",
 "title": "互動活動",
@@ -558,6 +618,7 @@
 },
 {
 "n": 61,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -567,6 +628,7 @@
 },
 {
 "n": 62,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -576,6 +638,7 @@
 },
 {
 "n": 63,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "今天早上出門的情緒",
@@ -585,6 +648,7 @@
 },
 {
 "n": 64,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "A",
@@ -594,6 +658,7 @@
 },
 {
 "n": 65,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "A",
@@ -603,6 +668,7 @@
 },
 {
 "n": 66,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒定位",
@@ -612,6 +678,7 @@
 },
 {
 "n": 67,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒定位",
@@ -621,6 +688,7 @@
 },
 {
 "n": 68,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒定位",
@@ -630,6 +698,7 @@
 },
 {
 "n": 69,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -639,6 +708,7 @@
 },
 {
 "n": 70,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "Barrett, L. F. (2004). Feelings or words",
@@ -650,6 +720,7 @@
 },
 {
 "n": 71,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -659,6 +730,7 @@
 },
 {
 "n": 72,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "如何練習情緒覺察？",
@@ -668,6 +740,7 @@
 },
 {
 "n": 73,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -677,6 +750,7 @@
 },
 {
 "n": 74,
+"ch": "",
 "skip": false,
 "card": "mood",
 "title": "互動活動",
@@ -686,6 +760,7 @@
 },
 {
 "n": 75,
+"ch": "自我管理",
 "skip": false,
 "card": "",
 "title": "SEL五大核心能力體驗活動",
@@ -695,6 +770,7 @@
 },
 {
 "n": 76,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒調節是回應情緒需求",
@@ -704,6 +780,7 @@
 },
 {
 "n": 77,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -713,6 +790,7 @@
 },
 {
 "n": 78,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -722,6 +800,7 @@
 },
 {
 "n": 79,
+"ch": "",
 "skip": false,
 "card": "need",
 "title": "互動活動",
@@ -731,6 +810,7 @@
 },
 {
 "n": 80,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒的核心主題、內在需求與表達方式",
@@ -742,6 +822,7 @@
 },
 {
 "n": 81,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒的核心主題、內在需求與表達方式",
@@ -753,6 +834,7 @@
 },
 {
 "n": 82,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "人的基本需求",
@@ -762,6 +844,7 @@
 },
 {
 "n": 83,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒表達，其實表達的是...",
@@ -771,6 +854,7 @@
 },
 {
 "n": 84,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒表達，其實表達的是...",
@@ -780,6 +864,7 @@
 },
 {
 "n": 85,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "自我調節",
@@ -789,6 +874,7 @@
 },
 {
 "n": 86,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "5-4-3-2-1著陸技巧 (5-4-3-2-1 Grouding Techni",
@@ -798,6 +884,7 @@
 },
 {
 "n": 87,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "5-4-3-2-1",
@@ -807,6 +894,7 @@
 },
 {
 "n": 88,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "5-4-3-2-1",
@@ -816,6 +904,7 @@
 },
 {
 "n": 89,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "5-4-3-2-1著陸技巧 (5-4-3-2-1 Grouding Techni",
@@ -828,6 +917,7 @@
 },
 {
 "n": 90,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "RELAX AND BREATHE: Do Nothing for 10 Min",
@@ -839,6 +929,7 @@
 },
 {
 "n": 91,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "Breathe with the Shapes",
@@ -850,6 +941,7 @@
 },
 {
 "n": 92,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "Deep Breathing with Shapes - Coping Skil",
@@ -861,6 +953,7 @@
 },
 {
 "n": 93,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -870,6 +963,7 @@
 },
 {
 "n": 94,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒是動態歷程",
@@ -879,6 +973,7 @@
 },
 {
 "n": 95,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -888,6 +983,7 @@
 },
 {
 "n": 96,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情境",
@@ -897,6 +993,7 @@
 },
 {
 "n": 97,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "轉念：認知重評",
@@ -906,6 +1003,7 @@
 },
 {
 "n": 98,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -917,6 +1015,7 @@
 },
 {
 "n": 99,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -926,6 +1025,7 @@
 },
 {
 "n": 100,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "可惡",
@@ -935,6 +1035,7 @@
 },
 {
 "n": 101,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -944,6 +1045,7 @@
 },
 {
 "n": 102,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -953,6 +1055,7 @@
 },
 {
 "n": 103,
+"ch": "",
 "skip": false,
 "card": "kk3",
 "title": "互動活動",
@@ -962,6 +1065,7 @@
 },
 {
 "n": 104,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "https://counseling.sa.ntnu.edu.tw/正念的日常正",
@@ -975,6 +1079,7 @@
 },
 {
 "n": 105,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "自我慈悲 （Self-Compassion）",
@@ -984,6 +1089,7 @@
 },
 {
 "n": 106,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "從情緒調節方法 到情緒調節策略",
@@ -993,6 +1099,7 @@
 },
 {
 "n": 107,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1002,6 +1109,7 @@
 },
 {
 "n": 108,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情境",
@@ -1011,6 +1119,7 @@
 },
 {
 "n": 109,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "事件前預防 / 事件當下控制 / 事後調節 用多會出事 / 太多要控制 / 多多",
@@ -1020,6 +1129,7 @@
 },
 {
 "n": 110,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1029,6 +1139,7 @@
 },
 {
 "n": 111,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1038,6 +1149,7 @@
 },
 {
 "n": 112,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1047,6 +1159,7 @@
 },
 {
 "n": 113,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1056,6 +1169,7 @@
 },
 {
 "n": 114,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1065,6 +1179,7 @@
 },
 {
 "n": 115,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1074,6 +1189,7 @@
 },
 {
 "n": 116,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1083,6 +1199,7 @@
 },
 {
 "n": 117,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1092,6 +1209,7 @@
 },
 {
 "n": 118,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1103,6 +1221,7 @@
 },
 {
 "n": 119,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1112,6 +1231,7 @@
 },
 {
 "n": 120,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1121,6 +1241,7 @@
 },
 {
 "n": 121,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1130,6 +1251,7 @@
 },
 {
 "n": 122,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1139,6 +1261,7 @@
 },
 {
 "n": 123,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1148,6 +1271,7 @@
 },
 {
 "n": 124,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "壓力調適",
@@ -1157,6 +1281,7 @@
 },
 {
 "n": 125,
+"ch": "社會覺察",
 "skip": false,
 "card": "",
 "title": "SEL五大核心能力體驗活動",
@@ -1166,6 +1291,7 @@
 },
 {
 "n": 126,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會覺察：人際地雷",
@@ -1175,6 +1301,7 @@
 },
 {
 "n": 127,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "人際關係",
@@ -1186,6 +1313,7 @@
 },
 {
 "n": 128,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "人際關係",
@@ -1195,6 +1323,7 @@
 },
 {
 "n": 129,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1204,6 +1333,7 @@
 },
 {
 "n": 130,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1213,6 +1343,7 @@
 },
 {
 "n": 131,
+"ch": "",
 "skip": false,
 "card": "boundary",
 "title": "互動活動",
@@ -1222,6 +1353,7 @@
 },
 {
 "n": 132,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "社會覺察：感恩",
@@ -1231,6 +1363,7 @@
 },
 {
 "n": 133,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "感恩 因為感知到某人對自己付出而產生被關懷的正向情緒，而想要感謝及回報的意圖。",
@@ -1240,6 +1373,7 @@
 },
 {
 "n": 134,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "https://notebooklm.google.com/notebook/3",
@@ -1251,6 +1385,7 @@
 },
 {
 "n": 135,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "他人額外重大的付出、 他人平常義務之付出、 日常生活的美好事物、小確幸、好笑 自",
@@ -1260,6 +1395,7 @@
 },
 {
 "n": 136,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "知恩：察覺注意 感恩：感受幸福 謝恩：表達感謝 報恩：回報付出(直接報恩、行為改",
@@ -1269,6 +1405,7 @@
 },
 {
 "n": 137,
+"ch": "人際關係",
 "skip": false,
 "card": "",
 "title": "SEL五大核心能力體驗活動",
@@ -1278,6 +1415,7 @@
 },
 {
 "n": 138,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "人際關係技巧：非暴力溝通",
@@ -1287,6 +1425,7 @@
 },
 {
 "n": 139,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "非暴力溝通",
@@ -1296,6 +1435,7 @@
 },
 {
 "n": 140,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "非暴力溝通（NVC）是什麼",
@@ -1305,6 +1445,7 @@
 },
 {
 "n": 141,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "非暴力溝通的起點：意圖",
@@ -1314,6 +1455,7 @@
 },
 {
 "n": 142,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "四個要素，各有一個「容易混淆的對手」",
@@ -1323,6 +1465,7 @@
 },
 {
 "n": 143,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "溝通之前",
@@ -1332,6 +1475,7 @@
 },
 {
 "n": 144,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "開口之前：停！看！走！",
@@ -1341,6 +1485,7 @@
 },
 {
 "n": 145,
+"ch": "",
 "skip": false,
 "card": "bowl",
 "title": "互動活動",
@@ -1350,6 +1495,7 @@
 },
 {
 "n": 146,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "同理傾聽：接收對方的四要素",
@@ -1359,6 +1505,7 @@
 },
 {
 "n": 147,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "向小妹妹學情緒表達與溝通",
@@ -1371,6 +1518,7 @@
 },
 {
 "n": 148,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "仔細看，小妹妹用了哪些溝通的方法",
@@ -1380,6 +1528,7 @@
 },
 {
 "n": 149,
+"ch": "負責任的決定",
 "skip": false,
 "card": "",
 "title": "SEL五大核心能力體驗活動",
@@ -1389,6 +1538,7 @@
 },
 {
 "n": 150,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1398,6 +1548,7 @@
 },
 {
 "n": 151,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1407,6 +1558,7 @@
 },
 {
 "n": 152,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1416,6 +1568,7 @@
 },
 {
 "n": 153,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "情緒公約 Charter",
@@ -1425,6 +1578,7 @@
 },
 {
 "n": 154,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1434,6 +1588,7 @@
 },
 {
 "n": 155,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1443,6 +1598,7 @@
 },
 {
 "n": 156,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1452,6 +1608,7 @@
 },
 {
 "n": 157,
+"ch": "",
 "skip": false,
 "card": "charter",
 "title": "互動活動",
@@ -1461,6 +1618,7 @@
 },
 {
 "n": 158,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "SEL 不是「多出來的工作」， 而是讓工作更順暢、更省力的工具",
@@ -1470,6 +1628,7 @@
 },
 {
 "n": 159,
+"ch": "總結：Takeaway",
 "skip": false,
 "card": "takeaway",
 "title": "互動活動",
@@ -1479,6 +1638,7 @@
 },
 {
 "n": 160,
+"ch": "補充：PERMA",
 "skip": false,
 "card": "",
 "title": "SEL所學何事？",
@@ -1488,6 +1648,7 @@
 },
 {
 "n": 161,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "你最近PERMA了嗎？",
@@ -1497,6 +1658,7 @@
 },
 {
 "n": 162,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "你最近PERMA了嗎？",
@@ -1506,6 +1668,7 @@
 },
 {
 "n": 163,
+"ch": "",
 "skip": false,
 "card": "",
 "title": "",
@@ -1515,6 +1678,7 @@
 },
 {
 "n": 164,
+"ch": "",
 "skip": false,
 "card": "perma",
 "title": "補充活動",
@@ -1524,6 +1688,7 @@
 },
 {
 "n": 165,
+"ch": "補充：情緒調節方法",
 "skip": false,
 "card": "",
 "title": "情緒調節方法分享",
@@ -1533,6 +1698,7 @@
 },
 {
 "n": 166,
+"ch": "",
 "skip": false,
 "card": "regulation",
 "title": "情緒調節方法分享",
@@ -1542,6 +1708,7 @@
 },
 {
 "n": 167,
+"ch": "",
 "skip": false,
 "card": "reg-stage",
 "title": "情緒調節方法分享",

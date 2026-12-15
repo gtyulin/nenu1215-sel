@@ -86,13 +86,26 @@ body.idle #bar,body.idle #hubsync{opacity:.25}#bar{transition:opacity .3s}
 #vid iframe{width:min(90vw,160vh);height:min(50.6vw,90vh);border:0}
 #vid button{position:absolute;top:12px;right:16px;font-size:18px;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
 #help{position:fixed;left:10px;top:10px;color:#aaa;font-size:12px;z-index:40;background:#0008;padding:6px 10px;border-radius:8px;display:none}
+#side{position:fixed;left:0;top:0;bottom:0;width:216px;background:#1c1c1e;z-index:60;overflow-y:auto;display:none;padding:0 10px 14px;box-sizing:border-box;overscroll-behavior:contain}
+#side .sh{position:sticky;top:0;background:#1c1c1e;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:14px;padding:10px 0 8px;z-index:1}
+#side .sh button{border:0;background:#444;color:#fff;border-radius:999px;padding:5px 11px;font:inherit;cursor:pointer}
+#side h4{color:#f6c344;font-size:13px;margin:14px 0 6px;font-weight:700}
+#side .th{display:flex;gap:6px;width:100%;border:0;background:none;padding:3px 0;cursor:pointer;align-items:flex-start;color:#bbb;font:12px/1.2 system-ui,sans-serif;text-align:right}
+#side .th span{width:24px;flex:none;padding-top:2px}
+#side .th img{flex:1;min-width:0;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:4px;outline:2px solid transparent}
+#side .th.cur img{outline:3px solid #e8731e}#side .th.cur span{color:#fff;font-weight:700}
+body.side #side{display:block}
+@media (min-width:701px){body.side #stage{left:216px}body.side #stage img{max-width:calc(100vw - 216px)}body.side #links{left:calc(50% + 108px);max-width:40vw}}
+@media print{#side{display:none!important}}
 </style>
 </head>
 <body>
 <div id="stage"><img id="img" alt=""></div>
+<nav id="side" aria-label="頁面側邊欄"></nav>
 <div id="links"></div>
 <div id="bar">
   <button id="prev" title="上一頁（←）">◀</button><span class="pg" id="pg"></span><button id="next" title="下一頁（→／空白鍵）">▶</button>
+  <button id="sb" title="側邊欄（S）">☰ 側邊欄</button>
   <button id="ov" title="總覽（G）">總覽</button>
   <button id="prac" title="今天的活動，一個人也能做">✎ 自己練習</button>
   <a id="pdf" href="https://gtyulin.github.io/nenu1215-sel/SEL_20261215_NENU.pdf" download title="下載整份簡報 PDF">⬇ PDF</a>
@@ -278,23 +291,26 @@ $("#exportAll").onclick = async () => {
 };
 
 </script>
-<div id="help">←／→ 翻頁・G 總覽・F 全螢幕・輸入頁碼＋Enter 跳頁・講者模式下活動頁會自動發卡（右下可關）</div>
+<div id="help">←／→ 翻頁・S 側邊欄・G 總覽・F 全螢幕・輸入頁碼＋Enter 跳頁・講者模式下活動頁會自動發卡（右下可關）</div>
 
 <script type="module">
 const $ = id => document.getElementById(id);
 const S = await fetch("slides.json?v=" + Date.now()).then(r => r.json());
 const N = S.length;
 const pad = n => String(n).padStart(3, "0");
+const thumbOf = n => `img/t/${pad(n)}.jpg?v=2`;
 const imgOf = n => `img/${pad(n)}.jpg?v=2`;
 let cur = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
 
 // ---- 講者模式：?r=場次&k=金鑰（金鑰與 /hub/host.html 共用），翻到有【活動卡：id】的頁就自動發布到學員入口 ----
 const U = new URL(location.href);
 const ROOM = (U.searchParams.get("r") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
-let K = U.searchParams.get("k") || ""; if (!K) { try { K = localStorage.getItem("hub_hostkey") || ""; } catch {} }
-let AUTO = true, flow = [], cards = [], hubReady = false;
+let K = U.searchParams.get("k") || "";
+if (K) { try { localStorage.setItem("hub_hostkey", K); } catch {} U.searchParams.delete("k"); history.replaceState(null, "", U.pathname + U.search + location.hash); }
+if (!K) { try { K = localStorage.getItem("hub_hostkey") || ""; } catch {} }
+let AUTO = false, flow = [], cards = [], hubReady = false;
 if (ROOM && K) {
-  try { AUTO = localStorage.getItem("deck_auto_" + ROOM) !== "0"; } catch {}
+  try { AUTO = localStorage.getItem("deck_auto_" + ROOM) === "1"; } catch {}
   $("auto").hidden = false; paintAuto();
   const m = await import("/hub/common.js?v=20");
   cards = m.cardsFor(ROOM);
@@ -340,19 +356,38 @@ function show(n, dir, force) {
   window.__hubSlide = { n, total: N, img: imgOf(n).split("?")[0], title: s.title || "", sub: "" };
   dispatchEvent(new CustomEvent("hubslide", { detail: window.__hubSlide }));   // /hub/presenter.js：學員入口頁面卡跟著翻
   const pb = $("prac"); pb.textContent = s.practice ? "✎ 自己練習：" + (PNAME[s.practice] || "") : "✎ 自己練習"; pb.dataset.t = s.practice || "";
-  paintCard(); publish();
+  sideCur(); paintCard(); publish();
 }
 const PNAME = { tian: "田字格", mood: "心情量尺", need: "心情背後的需要", ground: "5-4-3-2-1 著陸", kk3: "可可轉念", regul: "情緒調節方法", bound: "人際地雷", nvc: "停看走", charter: "情緒公約", take: "Takeaway", perma: "PERMA 記事" };
 $("prac").onclick = () => { $("ovTools").classList.add("open"); const d = $("t_" + $("prac").dataset.t); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 50); } };
 $("ovx").onclick = () => $("ovTools").classList.remove("open");
 const next = () => show(cur + 1, 1), prev = () => show(cur - 1, -1);
 $("next").onclick = next; $("prev").onclick = prev;
-$("stage").onclick = e => (e.clientX > innerWidth / 3 ? next() : prev());
+$("stage").onclick = e => { const r = $("stage").getBoundingClientRect(); e.clientX - r.left > r.width / 3 ? next() : prev(); };
+// ---- 側邊欄：章節＋縮圖，點了就跳頁；電腦上簡報自動讓位，手機上蓋在上面、選完自動收起 ----
+const small = () => innerWidth <= 700;
+function sideCur() {
+  if (!document.body.classList.contains("side")) return;
+  $("side").querySelector(".cur")?.classList.remove("cur");
+  const el = $("side").querySelector(`[data-n="${cur}"]`); if (!el) return;
+  el.classList.add("cur"); el.scrollIntoView({ block: "nearest" });
+}
+function side(open) {
+  if (open && !$("side").childElementCount) {
+    $("side").innerHTML = `<div class="sh"><span>頁面</span><button id="sx">收起</button></div>` + S.map(s => (s.ch ? `<h4>${s.ch}</h4>` : "") + `<button class="th" data-n="${s.n}"><span>${s.n}</span><img loading="lazy" alt="第 ${s.n} 頁" src="${thumbOf(s.n)}"></button>`).join("");
+    $("sx").onclick = () => side(false);
+    $("side").querySelectorAll(".th").forEach(b => b.onclick = () => { b.blur(); show(+b.dataset.n, 1, true); if (small()) side(false); });
+  }
+  document.body.classList.toggle("side", open);
+  try { localStorage.setItem("nenu1215_side", open ? "1" : "0"); } catch {}
+  if (open) { sideCur(); $("side").querySelector(".cur")?.scrollIntoView({ block: "center" }); }
+}
+$("sb").onclick = () => { $("sb").blur(); side(!document.body.classList.contains("side")); };
 $("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 $("vx").onclick = () => { $("vf").src = ""; $("vid").style.display = "none"; };
 function grid(open) {
   $("grid").style.display = open ? "block" : "none"; if (!open) return;
-  $("g").innerHTML = S.map(s => `<figure data-n="${s.n}" class="${s.n === cur ? "cur" : ""} ${s.skip ? "skip" : ""}"><img loading="lazy" src="${imgOf(s.n)}">${s.card ? `<span class="tag">活動</span>` : ""}<figcaption>${s.n}${s.skip ? "（略過）" : ""}</figcaption></figure>`).join("");
+  $("g").innerHTML = S.map(s => `<figure data-n="${s.n}" class="${s.n === cur ? "cur" : ""} ${s.skip ? "skip" : ""}"><img loading="lazy" src="${thumbOf(s.n)}">${s.card ? `<span class="tag">活動</span>` : ""}<figcaption>${s.n}${s.skip ? "（略過）" : ""}</figcaption></figure>`).join("");
   $("g").querySelectorAll("figure").forEach(f => f.onclick = () => { grid(false); show(+f.dataset.n, 1, true); });
   $("g").querySelector(".cur")?.scrollIntoView({ block: "center" });
 }
@@ -370,11 +405,13 @@ addEventListener("keydown", e => {
   else if (["ArrowLeft", "PageUp", "ArrowUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === "Home") show(1, 1); else if (e.key === "End") show(N, -1);
   else if (e.key === "g" || e.key === "G") grid(true);
+  else if (e.key === "s" || e.key === "S") $("sb").click();
   else if (e.key === "f" || e.key === "F") $("fs").click();
   else if (e.key === "?") { const h = $("help"); h.style.display = h.style.display === "block" ? "none" : "block"; }
 });
 let idle; addEventListener("mousemove", () => { document.body.classList.remove("idle"); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add("idle"), 2500); });
 show(cur, 1);
+try { if (!small() && localStorage.getItem("nenu1215_side") === "1") side(true); } catch {}
 </script>
 </body>
 </html>

@@ -58,7 +58,8 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-s
 </style>
 <style>
 html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:"Microsoft JhengHei","PingFang TC","PingFang SC","Microsoft YaHei","Noto Sans TC",sans-serif}
-#bar .prac{background:#f6c344;color:#222;font-weight:700}
+#bar button,#bar a{white-space:nowrap}#prac{background:#f6c344!important;color:#222!important;font-weight:700}
+@media (max-width:700px){#bar{left:6px;right:6px;flex-wrap:wrap;justify-content:flex-end}#links{top:8px;bottom:auto;max-width:94vw}#bar #fs{display:none}}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:90;overflow:auto;display:none}.ov.open{display:block}
 .ovh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;z-index:2}.ovh h2{margin:0;font-size:1.1rem;flex:1}.ovb{max-width:980px;margin:0 auto;padding:16px}
 @media print{html,body{overflow:visible;background:#fff}#stage,#bar,#links,#grid,#vid,#help,#toast{display:none!important}#ovTools{display:block!important;position:static}}

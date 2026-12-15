@@ -82,6 +82,10 @@ body.idle #bar,body.idle #hubsync{opacity:.25}#bar{transition:opacity .3s}
 #grid figure.cur img{border-color:#e8731e}
 #grid figure.skip{opacity:.4}
 #grid figure .tag{position:absolute;top:4px;left:4px;background:#e8731e;color:#fff;border-radius:4px;padding:1px 5px}
+.yt{position:fixed;z-index:30;background:#000;overflow:hidden}.yt iframe{width:100%;height:100%;border:0;display:block}
+.yt button{width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0000 center/cover;display:flex;align-items:center;justify-content:center}
+.yt button i{width:84px;height:58px;border-radius:15px;background:#f00;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 14px #0008}.yt button i::after{content:"";border:14px solid transparent;border-left:24px solid #fff;margin-left:24px}
+.yt button:hover i{background:#c00}@media print{.yt{display:none!important}}
 #vid{position:fixed;inset:0;background:#000d;z-index:80;display:none;align-items:center;justify-content:center}
 #vid iframe{width:min(90vw,160vh);height:min(50.6vw,90vh);border:0}
 #vid button{position:absolute;top:12px;right:16px;font-size:18px;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
@@ -359,7 +363,8 @@ function show(n, dir, force) {
   history.replaceState(null, "", "#" + n);
   [n + 1, n + 2, n - 1].forEach(k => { if (k >= 1 && k <= N) new Image().src = imgOf(k); });
   const s = S[n - 1];
-  $("links").innerHTML = (s.links || []).map(u => u.replace(/[,，]+$/, "")).filter((u, i, a) => a.indexOf(u) === i).map(u => {
+  putVids(s.vids || []);
+  $("links").innerHTML = (s.links || []).filter(u => !(s.vids || []).some(v => u.includes(v.id))).map(u => u.replace(/[,，]+$/, "")).filter((u, i, a) => a.indexOf(u) === i).map(u => {
     const y = u.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
     return y ? `<button class="vid" data-y="${y[1]}">▶ 播放影片</button>` : `<a href="${u}" target="_blank" rel="noopener">🔗 ${u.replace(/^https?:\/\//, "").slice(0, 40)}</a>`;
   }).filter((x, i, a) => a.indexOf(x) === i).join("");
@@ -369,6 +374,24 @@ function show(n, dir, force) {
   const pb = $("prac"); pb.textContent = s.practice ? "✎ 自己練習：" + (PNAME[s.practice] || "") : "✎ 自己練習"; pb.dataset.t = s.practice || "";
   sideCur(); paintCard(); publish();
 }
+// 影片：疊在投影片原本的位置，按 ▶ 就地播放；翻頁就移除（停止播放）
+function putVids(vs) {
+  document.querySelectorAll(".yt").forEach(e => e.remove());
+  vs.forEach(v => {
+    const d = document.createElement("div"); d.className = "yt"; d.dataset.r = [v.x, v.y, v.w, v.h].join();
+    const b = document.createElement("button"); b.title = "播放影片"; b.innerHTML = "<i></i>";
+    d.style.background = "transparent";
+    b.onclick = () => { d.style.background = "#000"; d.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" title="影片" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`; };
+    d.append(b); document.body.append(d);
+  });
+  fitVids();
+}
+function fitVids() {
+  const r = $("img").getBoundingClientRect();
+  document.querySelectorAll(".yt").forEach(d => { const [x, y, w, h] = d.dataset.r.split(",").map(Number);
+    d.hidden = !r.width; Object.assign(d.style, { left: r.left + r.width * x / 100 + "px", top: r.top + r.height * y / 100 + "px", width: r.width * w / 100 + "px", height: r.height * h / 100 + "px" }); });
+}
+$("img").addEventListener("load", fitVids); addEventListener("resize", fitVids); new ResizeObserver(fitVids).observe($("img")); new ResizeObserver(fitVids).observe($("stage"));
 function paintPg() { $("pg").textContent = `${cur} / ${N}` + (S[cur - 1].skip ? "（已隱藏）" : ""); }
 function hide(ns, on) {
   ns.forEach(n => { S[n - 1].skip = on; on ? HID.add(n) : HID.delete(n); });

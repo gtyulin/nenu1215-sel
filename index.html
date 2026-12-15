@@ -285,7 +285,7 @@ const $ = id => document.getElementById(id);
 const S = await fetch("slides.json?v=" + Date.now()).then(r => r.json());
 const N = S.length;
 const pad = n => String(n).padStart(3, "0");
-const imgOf = n => `img/${pad(n)}.jpg?v=1`;
+const imgOf = n => `img/${pad(n)}.jpg?v=2`;
 let cur = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
 
 // ---- 講者模式：?r=場次&k=金鑰（金鑰與 /hub/host.html 共用），翻到有【活動卡：id】的頁就自動發布到學員入口 ----

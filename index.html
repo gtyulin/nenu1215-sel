@@ -94,6 +94,10 @@ body.idle #bar,body.idle #hubsync{opacity:.25}#bar{transition:opacity .3s}
 #side .th span{width:24px;flex:none;padding-top:2px}
 #side .th img{flex:1;min-width:0;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:4px;outline:2px solid transparent}
 #side .th.cur img{outline:3px solid #e8731e}#side .th.cur span{color:#fff;font-weight:700}
+#side .tw{position:relative}#side .hd{position:absolute;right:4px;top:7px;border:0;border-radius:999px;background:#000b;color:#fff;font:12px/1 system-ui,sans-serif;padding:6px 9px;cursor:pointer;opacity:0}
+#side .tw:hover .hd,#side .hd:focus-visible,#side .tw.hid .hd{opacity:1}@media (hover:none){#side .hd{opacity:.85}}
+#side .tw.hid .th{opacity:.35}#side .tw.hid .hd{background:#e8731e}
+#side h4{display:flex;justify-content:space-between;align-items:center;gap:6px}#side h4 button,#side .sh #sall{border:0;background:#333;color:#ccc;border-radius:999px;padding:4px 9px;font:12px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 body.side #side{display:block}
 @media (min-width:701px){#links{bottom:54px}body.side #stage{left:216px}body.side #stage img{max-width:calc(100vw - 216px)}body.side #links{left:calc(50% + 108px);max-width:40vw}}
 @media print{#side{display:none!important}}
@@ -291,7 +295,7 @@ $("#exportAll").onclick = async () => {
 };
 
 </script>
-<div id="help">←／→ 翻頁・S 側邊欄・G 總覽・F 全螢幕・輸入頁碼＋Enter 跳頁・講者模式下活動頁會自動發卡（右下可關）</div>
+<div id="help">←／→ 翻頁・S 側邊欄・H 隱藏這頁・G 總覽・F 全螢幕・輸入頁碼＋Enter 跳頁・講者模式下活動頁會自動發卡（右下可關）</div>
 
 <script type="module">
 const $ = id => document.getElementById(id);
@@ -300,6 +304,9 @@ const N = S.length;
 const pad = n => String(n).padStart(3, "0");
 const thumbOf = n => `img/t/${pad(n)}.jpg?v=2`;
 const imgOf = n => `img/${pad(n)}.jpg?v=2`;
+// 隱藏頁：只記在這台瀏覽器；翻頁自動跳過，學員看到的簡報與 PDF 不變
+let HID = new Set(); try { HID = new Set(JSON.parse(localStorage.getItem("nenu1215_hide") || "[]")); } catch {}
+S.forEach(s => s.skip = HID.has(s.n));
 let cur = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
 
 // ---- 講者模式：?r=場次&k=金鑰（金鑰與 /hub/host.html 共用），翻到有【活動卡：id】的頁就自動發布到學員入口 ----
@@ -343,8 +350,12 @@ function paintCard() {
 // ---- 翻頁 ----
 function show(n, dir, force) {
   n = Math.min(N, Math.max(1, n));
-  if (!force) while (S[n - 1].skip && n > 1 && n < N) n += dir || 1;   // 播放略過的頁（總覽點進去則照樣顯示）
-  cur = n; $("img").src = imgOf(n); $("pg").textContent = `${n} / ${N}`;
+  if (!force) {   // 跳過隱藏頁（側邊欄、總覽、輸入頁碼則照樣顯示）
+    const d = dir || 1; let k = n; while (k >= 1 && k <= N && S[k - 1].skip) k += d;
+    if (k < 1 || k > N) { k = n; while (k >= 1 && k <= N && S[k - 1].skip) k -= d; }   // 後面全隱藏：停在最近的可見頁
+    if (k >= 1 && k <= N) n = k;
+  }
+  cur = n; $("img").src = imgOf(n); paintPg();
   history.replaceState(null, "", "#" + n);
   [n + 1, n + 2, n - 1].forEach(k => { if (k >= 1 && k <= N) new Image().src = imgOf(k); });
   const s = S[n - 1];
@@ -357,6 +368,18 @@ function show(n, dir, force) {
   dispatchEvent(new CustomEvent("hubslide", { detail: window.__hubSlide }));   // /hub/presenter.js：學員入口頁面卡跟著翻
   const pb = $("prac"); pb.textContent = s.practice ? "✎ 自己練習：" + (PNAME[s.practice] || "") : "✎ 自己練習"; pb.dataset.t = s.practice || "";
   sideCur(); paintCard(); publish();
+}
+function paintPg() { $("pg").textContent = `${cur} / ${N}` + (S[cur - 1].skip ? "（已隱藏）" : ""); }
+function hide(ns, on) {
+  ns.forEach(n => { S[n - 1].skip = on; on ? HID.add(n) : HID.delete(n); });
+  try { localStorage.setItem("nenu1215_hide", JSON.stringify([...HID])); } catch {}
+  paintHid(); paintPg();
+}
+const chOf = n => { const a = []; for (let i = n; i <= N && (i === n || !S[i - 1].ch); i++) a.push(i); return a; };
+function paintHid() {
+  $("side").querySelectorAll(".tw").forEach(w => { const h = S[w.dataset.p - 1].skip; w.classList.toggle("hid", h); w.querySelector(".hd").textContent = h ? "恢復" : "隱藏"; });
+  $("side").querySelectorAll("[data-ch]").forEach(b => b.textContent = chOf(+b.dataset.ch).every(n => S[n - 1].skip) ? "恢復整章" : "隱藏整章");
+  const a = $("sall"); if (a) { a.hidden = !HID.size; a.textContent = `全部恢復（${HID.size}）`; }
 }
 const PNAME = { tian: "田字格", mood: "心情量尺", need: "心情背後的需要", ground: "5-4-3-2-1 著陸", kk3: "可可轉念", regul: "情緒調節方法", bound: "人際地雷", nvc: "停看走", charter: "情緒公約", take: "Takeaway", perma: "PERMA 記事" };
 $("prac").onclick = () => { $("ovTools").classList.add("open"); const d = $("t_" + $("prac").dataset.t); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 50); } };
@@ -374,8 +397,12 @@ function sideCur() {
 }
 function side(open) {
   if (open && !$("side").childElementCount) {
-    $("side").innerHTML = `<div class="sh"><span>頁面</span><button id="sx">收起</button></div>` + S.map(s => (s.ch ? `<h4>${s.ch}</h4>` : "") + `<button class="th" data-n="${s.n}"><span>${s.n}</span><img loading="lazy" alt="第 ${s.n} 頁" src="${thumbOf(s.n)}"></button>`).join("");
+    $("side").innerHTML = `<div class="sh"><span>頁面</span><button id="sall" hidden></button><button id="sx">收起</button></div>` + S.map(s => (s.ch ? `<h4><span>${s.ch}</span><button data-ch="${s.n}"></button></h4>` : "") + `<div class="tw" data-p="${s.n}"><button class="th" data-n="${s.n}"><span>${s.n}</span><img loading="lazy" alt="第 ${s.n} 頁" src="${thumbOf(s.n)}"></button><button class="hd"></button></div>`).join("");
     $("sx").onclick = () => side(false);
+    $("sall").onclick = e => { e.currentTarget.blur(); hide([...HID], false); };
+    $("side").querySelectorAll(".hd").forEach(b => b.onclick = () => { b.blur(); const n = +b.parentNode.dataset.p; hide([n], !S[n - 1].skip); });
+    $("side").querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { b.blur(); const a = chOf(+b.dataset.ch); hide(a, !a.every(n => S[n - 1].skip)); });
+    paintHid();
     $("side").querySelectorAll(".th").forEach(b => b.onclick = () => { b.blur(); show(+b.dataset.n, 1, true); if (small()) side(false); });
   }
   document.body.classList.toggle("side", open);
@@ -387,7 +414,7 @@ $("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() :
 $("vx").onclick = () => { $("vf").src = ""; $("vid").style.display = "none"; };
 function grid(open) {
   $("grid").style.display = open ? "block" : "none"; if (!open) return;
-  $("g").innerHTML = S.map(s => `<figure data-n="${s.n}" class="${s.n === cur ? "cur" : ""} ${s.skip ? "skip" : ""}"><img loading="lazy" src="${thumbOf(s.n)}">${s.card ? `<span class="tag">活動</span>` : ""}<figcaption>${s.n}${s.skip ? "（略過）" : ""}</figcaption></figure>`).join("");
+  $("g").innerHTML = S.map(s => `<figure data-n="${s.n}" class="${s.n === cur ? "cur" : ""} ${s.skip ? "skip" : ""}"><img loading="lazy" src="${thumbOf(s.n)}">${s.card ? `<span class="tag">活動</span>` : ""}<figcaption>${s.n}${s.skip ? "（已隱藏）" : ""}</figcaption></figure>`).join("");
   $("g").querySelectorAll("figure").forEach(f => f.onclick = () => { grid(false); show(+f.dataset.n, 1, true); });
   $("g").querySelector(".cur")?.scrollIntoView({ block: "center" });
 }
@@ -399,13 +426,14 @@ addEventListener("keydown", e => {
   if ($("vid").style.display === "flex") { if (e.key === "Escape") $("vx").click(); return; }
   if ($("grid").style.display === "block") { if (e.key === "Escape" || e.key === "g") grid(false); return; }
   if (/^\d$/.test(e.key)) { typed += e.key; return; }
-  if (e.key === "Enter" && typed) { show(+typed, 1); typed = ""; return; }
+  if (e.key === "Enter" && typed) { show(+typed, 1, true); typed = ""; return; }
   typed = "";
   if (["ArrowRight", "PageDown", " ", "ArrowDown"].includes(e.key)) { e.preventDefault(); next(); }
   else if (["ArrowLeft", "PageUp", "ArrowUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === "Home") show(1, 1); else if (e.key === "End") show(N, -1);
   else if (e.key === "g" || e.key === "G") grid(true);
   else if (e.key === "s" || e.key === "S") $("sb").click();
+  else if (e.key === "h" || e.key === "H") { hide([cur], !S[cur - 1].skip); toast(S[cur - 1].skip ? `第 ${cur} 頁已隱藏，再按 H 恢復` : `第 ${cur} 頁已恢復`); }
   else if (e.key === "f" || e.key === "F") $("fs").click();
   else if (e.key === "?") { const h = $("help"); h.style.display = h.style.display === "block" ? "none" : "block"; }
 });
